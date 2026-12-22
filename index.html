@@ -17,7 +17,7 @@
   --soft:rgba(235,240,255,.72);
   --faint:rgba(235,240,255,.5);
   --wall:#0b1026;
-  --fill:rgba(28,32,52,.38);
+  --fill:rgba(28,32,52,.16);
   --fill2:rgba(255,255,255,.08);
   --fill3:rgba(255,255,255,.14);
   --rim:rgba(255,255,255,.55);
@@ -31,11 +31,11 @@
 }
 @media(prefers-color-scheme:light){:root:not([data-theme=dark]){
   color-scheme:light;--ink:#141826;--soft:rgba(20,24,38,.68);--faint:rgba(20,24,38,.48);--wall:#dfe8f6;
-  --fill:rgba(255,255,255,.42);--fill2:rgba(255,255,255,.4);--fill3:rgba(255,255,255,.6);--rim:rgba(255,255,255,.95);--sheen:rgba(255,255,255,.5);
+  --fill:rgba(255,255,255,.18);--fill2:rgba(255,255,255,.4);--fill3:rgba(255,255,255,.6);--rim:rgba(255,255,255,.95);--sheen:rgba(255,255,255,.5);
   --line:rgba(20,24,38,.1);--link:#0066cc;--b1:#5cc8f0;--b2:#a99bff;--b3:#ffa3c0;--b4:#7fe3d4;
   --shadow:0 30px 70px -30px rgba(40,60,110,.35),0 8px 24px -12px rgba(40,60,110,.2)}}
 :root[data-theme=light]{color-scheme:light;--ink:#141826;--soft:rgba(20,24,38,.68);--faint:rgba(20,24,38,.48);--wall:#dfe8f6;
-  --fill:rgba(255,255,255,.42);--fill2:rgba(255,255,255,.4);--fill3:rgba(255,255,255,.6);--rim:rgba(255,255,255,.95);--sheen:rgba(255,255,255,.5);
+  --fill:rgba(255,255,255,.18);--fill2:rgba(255,255,255,.4);--fill3:rgba(255,255,255,.6);--rim:rgba(255,255,255,.95);--sheen:rgba(255,255,255,.5);
   --line:rgba(20,24,38,.1);--link:#0066cc;--b1:#5cc8f0;--b2:#a99bff;--b3:#ffa3c0;--b4:#7fe3d4;
   --shadow:0 30px 70px -30px rgba(40,60,110,.35),0 8px 24px -12px rgba(40,60,110,.2)}
 *{box-sizing:border-box;min-width:0}
@@ -67,7 +67,7 @@ svg{max-width:100%}
 @keyframes drift{to{transform:translate(6vmax,4vmax) scale(1.12)}}
 
 /* ---------- liquid glass ---------- */
-.glass{position:relative;isolation:isolate;background:var(--fill);-webkit-backdrop-filter:blur(28px) saturate(190%);backdrop-filter:blur(28px) saturate(190%);border-radius:var(--r,26px);box-shadow:var(--shadow),inset 0 0 0 .5px rgba(255,255,255,.18)}
+.glass{position:relative;isolation:isolate;background:var(--fill);-webkit-backdrop-filter:blur(36px) saturate(200%);backdrop-filter:blur(36px) saturate(200%);border-radius:var(--r,26px);box-shadow:var(--shadow),inset 0 0 0 .5px rgba(255,255,255,.18)}
 .glass::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;padding:1.2px;pointer-events:none;
   background:linear-gradient(140deg,var(--rim),rgba(255,255,255,.06) 30%,rgba(255,255,255,0) 55%,rgba(255,255,255,.08) 75%,var(--rim));
   -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
@@ -132,29 +132,7 @@ svg{max-width:100%}
 .btn.p:hover{background:#2b95ff}
 .btn.g{background:var(--fill2);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),inset 0 0 0 .5px rgba(255,255,255,.2)}
 .btn.g:hover{background:var(--fill3)}
-.stage{position:relative;height:clamp(190px,32vw,400px);margin-top:clamp(18px,3vw,36px);perspective:1400px}
-.stage .halo{position:absolute;left:50%;top:60%;width:80%;height:80%;translate:-50% -50%;border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--hue) 45%,transparent),transparent 70%);opacity:.6}
-.device{position:absolute;inset:0;display:grid;place-items:end center;transform-origin:50% 80%;will-change:transform}
-.device svg.glasses{width:min(100%,900px);height:auto;margin-bottom:clamp(6px,2vw,26px);filter:drop-shadow(0 30px 40px rgba(0,0,0,.45))}
-.hud-t{font:600 22px var(--font);fill:#e6f7ff}
-.hud-s{font:500 12px var(--font);fill:#a9dcf2}
-.hud-g{transition:opacity .45s ease}
-.hud-g.out{opacity:0}
-.decks{display:flex;justify-content:center;padding:6px 18px 26px}
 
-/* phone render */
-.ph{width:clamp(170px,22vw,250px);aspect-ratio:9/19.3;border-radius:clamp(30px,4vw,44px);background:linear-gradient(145deg,#4a4a4e,#1c1c1e 40%,#2c2c2e);padding:clamp(7px,.9vw,10px);box-shadow:0 40px 80px rgba(0,0,0,.5),inset 0 0 0 1.5px #5a5a5e;margin-bottom:-14%}
-.ph .scr{height:100%;border-radius:calc(clamp(30px,4vw,44px) - 9px);overflow:hidden;background:#000;position:relative;display:flex;flex-direction:column}
-.ph .scr:before{content:"";position:absolute;top:10px;left:50%;translate:-50% 0;width:32%;height:22px;border-radius:12px;background:#000;z-index:2}
-.ph .top{padding:46px 16px 16px;text-align:left}
-.ph .top small{display:block;font-size:11px;color:rgba(255,255,255,.75)}
-.ph .top b{font-size:20px;color:#fff}
-.ph .bd{flex:1;padding:12px;display:grid;gap:8px;align-content:start;background:#111}
-.ph .row{height:38px;border-radius:12px;background:#1c1c1e;display:flex;align-items:center;gap:10px;padding:0 10px}
-.ph .row i{width:20px;height:20px;border-radius:6px;flex:none}
-.ph .row u{height:6px;border-radius:3px;background:#3a3a3c;flex:1}
-.ph .bars{display:flex;align-items:end;gap:6px;height:80px;padding:10px;background:#1c1c1e;border-radius:12px}
-.ph .bars s{flex:1;border-radius:4px}
 
 /* segmented control */
 .seg{display:inline-flex;gap:2px;padding:3px;border-radius:980px;background:var(--fill2);box-shadow:inset 0 .5px 0 rgba(255,255,255,.25),inset 0 0 0 .5px rgba(255,255,255,.1);overflow-x:auto;max-width:100%;scrollbar-width:none}
@@ -181,8 +159,6 @@ svg{max-width:100%}
 .bt{--r:26px;padding:clamp(22px,2.6vw,32px);min-height:250px;display:flex;flex-direction:column;justify-content:space-between;gap:24px;overflow:hidden}
 .bt h3{font-size:clamp(22px,2.4vw,28px);max-width:13em}
 .bt p{color:var(--soft);font-size:15px;margin-top:8px;max-width:26em}
-.bt .vis{display:flex;align-items:end;gap:6px;height:90px}
-.bt .vis s{flex:1;border-radius:6px 6px 3px 3px;background:linear-gradient(180deg,color-mix(in srgb,var(--hue) 85%,#fff),color-mix(in srgb,var(--hue) 20%,transparent));box-shadow:inset 0 1px 0 rgba(255,255,255,.5)}
 .bt .ico{width:60px;height:60px;border-radius:18px;display:grid;place-items:center;color:#fff;background:linear-gradient(160deg,color-mix(in srgb,var(--hue) 75%,#fff),var(--hue));box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 10px 24px -10px var(--hue)}
 .bt .ico svg{width:30px;height:30px}
 .bt .big{font-size:clamp(64px,9vw,112px);font-weight:600;letter-spacing:-.05em;line-height:.9}
@@ -258,16 +234,41 @@ dialog{border:0;padding:0;width:min(900px,calc(100vw - 20px));max-height:calc(10
 dialog::backdrop{background:rgba(5,8,20,.35);-webkit-backdrop-filter:blur(8px) saturate(120%);backdrop-filter:blur(8px) saturate(120%)}
 dialog[open] .win{animation:pop .42s cubic-bezier(.2,.8,.2,1)}
 @keyframes pop{from{opacity:0;transform:scale(.94) translateY(20px)}}
-dialog .win{max-height:calc(100dvh - 60px);display:flex;flex-direction:column;--fill:rgba(28,32,52,.55)}
-@media(prefers-color-scheme:light){:root:not([data-theme=dark]) dialog .win{--fill:rgba(255,255,255,.62)}}
-:root[data-theme=light] dialog .win{--fill:rgba(255,255,255,.62)}
+dialog .win{max-height:calc(100dvh - 60px);display:flex;flex-direction:column;--fill:rgba(28,32,52,.3)}
+@media(prefers-color-scheme:light){:root:not([data-theme=dark]) dialog .win{--fill:rgba(255,255,255,.34)}}
+:root[data-theme=light] dialog .win{--fill:rgba(255,255,255,.34)}
 dialog .scroll{overflow:auto;outline:none}
 .lights button{cursor:pointer;width:14px;height:14px}
 .dhead{text-align:center;padding:10px 24px 0}
 .dhead h2{font-size:clamp(34px,5vw,50px);letter-spacing:-.03em}
 .dhead p{color:var(--soft);font-size:19px;margin-top:6px}
 .dhead .ctas{padding:20px 0 0}
-.dvis{height:clamp(130px,20vw,220px);display:grid;place-items:end center;overflow:hidden;position:relative}
+/* technical diagram */
+.dg{position:relative;margin:clamp(24px,4vw,44px) clamp(14px,3vw,36px) 0;padding:clamp(16px,2.5vw,28px);border-radius:20px;background:var(--fill2);box-shadow:inset 0 0 0 .5px var(--line);text-align:left}
+.dg-h{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.dg-h b{font-size:15px;font-weight:600}
+.dg-h span{font-size:12px;color:var(--faint);font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+.dg-cols{position:relative;z-index:1;display:grid;grid-template-columns:repeat(var(--n,4),minmax(0,1fr));gap:clamp(20px,4vw,56px);align-items:center}
+.dg-col{display:grid;gap:12px}
+.dg-col>small{font-size:11px;font-weight:600;color:var(--faint);font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+.dg-n{padding:10px 12px;border-radius:12px;background:var(--fill3);box-shadow:inset 0 0 0 .5px var(--line),inset 0 1px 0 rgba(255,255,255,.18)}
+.dg-n b{display:block;font-size:14px;font-weight:600;line-height:1.25}
+.dg-n span{display:block;font-size:12px;color:var(--soft);line-height:1.35;margin-top:2px}
+.dg-n.key{box-shadow:inset 0 0 0 1.5px var(--hue),0 0 0 4px color-mix(in srgb,var(--hue) 18%,transparent)}
+.dg svg.wires{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;overflow:visible}
+.dg svg.wires path{fill:none;stroke:var(--soft);stroke-width:1.2;opacity:.55}
+.dg svg.wires path.two{stroke-dasharray:4 4}
+.dg svg.wires circle{fill:var(--soft);opacity:.7}
+.dg-key{position:relative;z-index:1;display:flex;gap:18px;flex-wrap:wrap;margin-top:16px;font-size:12px;color:var(--faint)}
+.dg-key i{display:inline-block;width:22px;border-top:1.2px solid var(--soft);vertical-align:middle;margin-right:6px;opacity:.7}
+.dg-key i.two{border-top-style:dashed}
+@media(max-width:760px){.dg-cols{grid-template-columns:minmax(0,1fr);gap:14px}.dg svg.wires,.dg-key{display:none}.dg-col+.dg-col::before{content:"\2193";justify-self:center;font-size:18px;line-height:1;color:var(--soft);padding-bottom:4px}}
+/* product photos */
+.shots{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:clamp(24px,4vw,44px) clamp(14px,3vw,36px) 0;scrollbar-width:thin}
+.shots figure{flex:0 0 min(100%,560px);margin:0;scroll-snap-align:center}
+.shots img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:18px;box-shadow:inset 0 0 0 .5px var(--line)}
+.shots figcaption{font-size:12px;color:var(--soft);margin-top:8px}
+.hero .win{padding-bottom:clamp(14px,3vw,36px)}
 .dbody{padding:clamp(22px,4vw,44px)}
 .dbody>p{font-size:clamp(17px,1.9vw,21px);line-height:1.4;font-weight:500;color:var(--soft);max-width:32em}
 .dbody>p b{color:var(--ink)}
@@ -331,8 +332,8 @@ dialog .scroll{overflow:auto;outline:none}
         <p class="sub" id="hSub"></p>
         <div class="ctas" id="hCtas"></div>
       </div>
-      <div class="stage" id="stage" aria-hidden="true"><div class="halo"></div><div class="device" id="device"></div></div>
-      <div class="decks" id="decks"></div>
+      <div id="hShots"></div>
+      <div id="hDiagram"></div>
     </div>
   </section>
 
@@ -439,16 +440,17 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt
 const okColor = c => /^#[0-9a-f]{6}$/i.test(c) ? c : '#0a84ff';
 const safeUrl = u => /^https:\/\/[^\s]+$/i.test(String(u||'')) ? String(u) : '';
 const arr = v => Array.isArray(v) ? v.map(String).filter(Boolean) : [];
+const arr0 = v => Array.isArray(v) ? v : [];
 const svg = (p, sw=1.8) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
 const icon = (a, cls='') => `<span class="icon ${cls}" style="background:linear-gradient(160deg,color-mix(in srgb,${a.color} 70%,#fff),${a.color} 50%,color-mix(in srgb,${a.color} 70%,#000))">${svg(G[a.glyph]||G.chat)}</span>`;
 const dot = t => /[.!?]$/.test(t) ? t : t + '.';
 const plural = (n, one, many) => n === 1 ? one : many;
 const norm = (id, d) => {
   const platforms = arr(d.platforms);
-  const device = ['glasses','phone'].includes(d.device) ? d.device : (platforms.some(p => /ray-ban|glasses|display|vision|xr/i.test(p)) ? 'glasses' : 'phone');
   return { id, name:String(d.name||'Untitled'), tagline:String(d.tagline||''), desc:String(d.desc||''), platforms,
     status: ST[d.status] ? d.status : 'live', year:Number(d.year)||'', color:okColor(d.color), glyph:G[d.glyph] ? d.glyph : 'chat',
-    features:arr(d.features), stack:arr(d.stack), link:safeUrl(d.link), featured:!!d.featured, screens:arr(d.screens), device };
+    features:arr(d.features), stack:arr(d.stack), link:safeUrl(d.link), featured:!!d.featured, screens:arr(d.screens),
+    photos:arr0(d.photos).map(p => typeof p === 'string' ? {src:p} : p).filter(p => p && /^(https:\/\/|[\w.\/-]+\.(jpe?g|png|webp|gif|avif)$)/i.test(String(p.src||''))), diagram:d.diagram || null };
 };
 
 const SITE = window.SITE || {};
@@ -462,42 +464,33 @@ const links = (P.links || []).filter(l => l && l.label && l.value);
 const hasContact = links.length > 0 || !!P.bio;
 if (F) document.documentElement.style.setProperty('--hue', F.color);
 
-/* ---------- device renders ---------- */
-const glassesSVG = (a, k='') => {
-  const hue = a.color, id = s => s + k;
-  const lens = x => `M${x+18} 118 C${x+18} 96 ${x+34} 86 ${x+58} 86 L${x+322} 86 C${x+346} 86 ${x+362} 98 ${x+360} 122 L${x+348} 238 C${x+344} 280 ${x+316} 304 ${x+272} 304 L${x+110} 304 C${x+64} 304 ${x+36} 280 ${x+30} 238 Z`;
-  return `<svg class="glasses" viewBox="0 0 1000 380" role="img" aria-label="${esc(a.name)} on smart glasses">
-  <defs>
-    <linearGradient id="${id('fr')}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a4a50"/><stop offset=".22" stop-color="#1e1e22"/><stop offset="1" stop-color="#0a0a0c"/></linearGradient>
-    <linearGradient id="${id('gl')}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2c3036" stop-opacity=".88"/><stop offset="1" stop-color="#07080a" stop-opacity=".95"/></linearGradient>
-    <linearGradient id="${id('sh')}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".26"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/></linearGradient>
-    <linearGradient id="${id('hud')}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${hue}" stop-opacity=".38"/><stop offset="1" stop-color="${hue}" stop-opacity=".14"/></linearGradient>
-    <filter id="${id('glow')}" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="6"/></filter>
-    <clipPath id="${id('rl')}"><path d="${lens(530)}"/></clipPath>
-  </defs>
-  <path d="M40 120 L8 112 L4 132 L44 150Z" fill="#141416"/><path d="M960 120 L992 112 L996 132 L956 150Z" fill="#141416"/>
-  <path d="M20 96 C60 70 130 62 250 62 L750 62 C870 62 940 70 980 96 L986 140 C986 150 978 156 968 154 L930 148 L920 250 C912 318 870 344 800 344 L640 344 C578 344 548 316 536 260 L522 196 C516 176 506 168 500 168 C494 168 484 176 478 196 L464 260 C452 316 422 344 360 344 L200 344 C130 344 88 318 80 250 L70 148 L32 154 C22 156 14 150 14 140Z" fill="url(#${id('fr')})"/>
-  <path d="M30 100 C70 76 140 70 250 70 L750 70 C860 70 930 76 970 100" fill="none" stroke="#7a7a80" stroke-width="2" stroke-opacity=".7"/>
-  <path d="${lens(90)}" fill="url(#${id('gl')})"/><path d="${lens(530)}" fill="url(#${id('gl')})"/>
-  <g clip-path="url(#${id('rl')})">
-    <rect x="600" y="130" width="220" height="130" rx="18" fill="${hue}" opacity=".38" filter="url(#${id('glow')})"/>
-    <rect x="606" y="136" width="208" height="118" rx="16" fill="url(#${id('hud')})" stroke="${hue}" stroke-opacity=".75" stroke-width="1.5"/>
-    <g class="hud-g" ${k ? '' : 'id="hudG"'}>
-      <text class="hud-s" x="624" y="162">${esc(a.name)}</text>
-      <text class="hud-t" x="624" y="190" ${k ? '' : 'id="hudT"'}>${esc(a.screens[0] || a.tagline || a.name)}</text>
-      <g ${k ? '' : 'id="hudBars"'}>${[0.45,0.7,0.55,0.9,0.65,0.8,0.5].map((h,i)=>`<rect x="${626+i*26}" y="${238-h*30}" width="16" height="${h*30}" rx="3" fill="${hue}" opacity="${.45+h*.5}"/>`).join('')}</g>
-    </g>
-  </g>
-  <path d="${lens(90)}" fill="url(#${id('sh')})"/><path d="${lens(530)}" fill="url(#${id('sh')})" opacity=".7"/>
-  <circle cx="132" cy="112" r="6" fill="#0d0d0f" stroke="#3a3a3c" stroke-width="1.5"/><circle cx="868" cy="112" r="6" fill="#0d0d0f" stroke="#3a3a3c" stroke-width="1.5"/>
-  </svg>`;
+/* ---------- technical diagram & product photos ---------- */
+const DG = d => {
+  if (!d || !Array.isArray(d.columns) || !d.columns.length) return '';
+  const cols = d.columns.map(c => `<div class="dg-col"><small>${esc(c.title||'')}</small>${arr0(c.nodes).map(n => `<div class="dg-n${n.key ? ' key' : ''}" data-node="${esc(n.id)}"><b>${esc(n.label)}</b>${n.note ? `<span>${esc(n.note)}</span>` : ''}</div>`).join('')}</div>`).join('');
+  const two = arr0(d.links).some(l => l[2] === 'both');
+  return `<figure class="dg" data-links="${esc(JSON.stringify(arr0(d.links)))}"><div class="dg-h"><b>${esc(d.title||'How it works')}</b>${d.caption ? `<span>${esc(d.caption)}</span>` : ''}</div>
+    <div class="dg-cols" style="--n:${d.columns.length}">${cols}</div><svg class="wires" aria-hidden="true"></svg>
+    <div class="dg-key"><span><i></i>Data flow</span>${two ? '<span><i class="two"></i>Request and response</span>' : ''}</div></figure>`;
 };
-const phoneHTML = a => {
-  const c = a.color, sh = p => `color-mix(in srgb,${c} ${p}%,#000)`;
-  const rows = [78,52,66,40].map((w,i)=>`<div class="row"><i style="background:${sh(100-i*15)}"></i><u style="max-width:${w}%"></u></div>`).join('');
-  const bars = [40,65,50,85,60,95,75].map(h=>`<s style="height:${h}%;background:${sh(40+h*.6)}"></s>`).join('');
-  return `<div class="ph"><div class="scr"><div class="top" style="background:linear-gradient(180deg,${c},${sh(55)})"><small>${esc(a.tagline)}</small><b>${esc(a.name)}</b></div><div class="bd"><div class="bars">${bars}</div>${rows}</div></div></div>`;
+const wire = fig => {
+  const svgEl = fig.querySelector('svg.wires'), box = fig.getBoundingClientRect();
+  let links = []; try { links = JSON.parse(fig.dataset.links || '[]'); } catch(e) {}
+  const at = id => fig.querySelector(`[data-node="${CSS.escape(String(id))}"]`);
+  svgEl.innerHTML = links.map(l => {
+    const a = at(l[0]), b = at(l[1]); if (!a || !b) return '';
+    const ra = a.getBoundingClientRect(), rb = b.getBoundingClientRect();
+    let x1, y1, x2, y2, p;
+    if (rb.left >= ra.right - 2) { x1 = ra.right - box.left; y1 = ra.top + ra.height/2 - box.top; x2 = rb.left - box.left; y2 = rb.top + rb.height/2 - box.top; const m = (x1+x2)/2; p = `M${x1} ${y1}C${m} ${y1} ${m} ${y2} ${x2} ${y2}`; }
+    else if (rb.top >= ra.bottom - 2) { x1 = ra.left + ra.width/2 - box.left; y1 = ra.bottom - box.top; x2 = rb.left + rb.width/2 - box.left; y2 = rb.top - box.top; const m = (y1+y2)/2; p = `M${x1} ${y1}C${x1} ${m} ${x2} ${m} ${x2} ${y2}`; }
+    else if (ra.top >= rb.bottom - 2) { x1 = ra.left + ra.width/2 - box.left; y1 = ra.top - box.top; x2 = rb.left + rb.width/2 - box.left; y2 = rb.bottom - box.top; const m = (y1+y2)/2; p = `M${x1} ${y1}C${x1} ${m} ${x2} ${m} ${x2} ${y2}`; }
+    else return '';
+    return `<path class="${l[2] === 'both' ? 'two' : ''}" d="${p}"/><circle cx="${x2}" cy="${y2}" r="2.6"/>`;
+  }).join('');
 };
+const wireAll = root => root.querySelectorAll('figure.dg').forEach(wire);
+const wireRO = new ResizeObserver(() => wireAll(document));
+const PH = a => a.photos.length ? `<div class="shots">${a.photos.map(p => `<figure><img src="${esc(p.src)}" alt="${esc(p.alt || p.caption || a.name)}" loading="lazy">${p.caption ? `<figcaption>${esc(p.caption)}</figcaption>` : ''}</figure>`).join('')}</div>` : '';
 
 /* ---------- menu bar ---------- */
 const name = String(P.name || '').trim();
@@ -512,7 +505,7 @@ if (hasContact) { $('navContact').hidden = false; }
 if (!F) {
   $('hName').textContent = P.headline || 'Apps';
   $('hSub').textContent = P.intro || 'Check back soon.';
-  $('stage').hidden = true; $('decks').hidden = true; $('navHl').hidden = true;
+  $('navHl').hidden = true;
   $('hCtas').style.paddingBottom = '48px';
 } else {
   $('hTitle').textContent = F.name;
@@ -521,37 +514,8 @@ if (!F) {
   $('hTag').textContent = F.tagline || P.headline || '';
   $('hSub').textContent = F.desc;
   $('hCtas').innerHTML = `${F.link ? `<a class="btn p" href="${esc(F.link)}" target="_blank" rel="noopener">Open ${esc(F.name)}</a>` : ''}<a class="btn g" href="#app-${esc(F.id)}">Learn more</a>`;
-  $('device').innerHTML = F.device === 'glasses' ? glassesSVG(F) : phoneHTML(F);
-
-  const decks = F.device === 'glasses' && F.screens.length > 1 ? F.screens : [];
-  if (decks.length) {
-    let di = 0, timer = null;
-    $('decks').innerHTML = `<div class="seg" role="group" aria-label="${esc(F.name)} views">${decks.map((d,i) => `<button aria-current="${i===0}">${esc(d)}</button>`).join('')}</div>`;
-    const btns = () => [...$('decks').querySelectorAll('button')];
-    const show = i => {
-      di = (i + decks.length) % decks.length;
-      const g = $('hudG'); g.classList.add('out');
-      setTimeout(() => {
-        $('hudT').textContent = decks[di];
-        $('hudBars').querySelectorAll('rect').forEach((r,k) => { const h = .3 + ((Math.sin((di+1)*(k+2)*1.7)+1)/2)*.65; r.setAttribute('y', 238-h*30); r.setAttribute('height', h*30); });
-        g.classList.remove('out');
-      }, reduce ? 0 : 300);
-      btns().forEach((b,k) => b.setAttribute('aria-current', k===di));
-    };
-    const auto = () => { clearInterval(timer); if (!reduce) timer = setInterval(() => show(di+1), 3400); };
-    $('decks').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; show(btns().indexOf(b)); auto(); });
-    auto();
-  } else $('decks').hidden = true;
-
-  if (!reduce) {
-    const dev = $('device'); let ticking = false;
-    const onScroll = () => { if (ticking) return; ticking = true; requestAnimationFrame(() => {
-      const r = $('stage').getBoundingClientRect(), vh = innerHeight;
-      const t = Math.min(1, Math.max(0, 1 - (r.top + r.height*.2) / vh));
-      dev.style.transform = `translateY(${(1-t)*30}px) rotateX(${(1-t)*12}deg) scale(${.92 + t*.08})`;
-      ticking = false; }); };
-    addEventListener('scroll', onScroll, {passive:true}); onScroll();
-  }
+  $('hShots').innerHTML = PH(F);
+  $('hDiagram').innerHTML = DG(F.diagram);
 }
 
 /* ---------- widgets ---------- */
@@ -573,7 +537,7 @@ if (F && F.features.length) {
   const spans = { 1:['s6'], 2:['s3','s3'], 3:['s4','s2','s6'], 4:['s4','s2','s3','s3'], 5:['s4','s2','s2','s4','s6'] };
   const lay = spans[Math.min(F.features.length,5)].concat(Array(Math.max(0,F.features.length-5)).fill('s3'));
   const tiles = F.features.map((f,i) => {
-    const vis = i === 0 ? `<div class="vis">${[.35,.6,.45,.8,.55,.95,.7,.85,.5,.75].map(h=>`<s style="height:${h*100}%"></s>`).join('')}</div>` : `<div class="ico">${svg(fIcon(f),1.8)}</div>`;
+    const vis = `<div class="ico">${svg(fIcon(f),1.8)}</div>`;
     return `<div class="glass bt ${lay[i]} rv"><h3>${esc(f)}</h3>${vis}</div>`;
   });
   if (F.screens.length) tiles.push(`<div class="glass bt s3 rv"><div><h3>${F.screens.length} views, one glance.</h3><p>${esc(F.screens.join(' \u00b7 '))}</p></div><div class="big">${F.screens.length}</div></div>`);
@@ -714,7 +678,7 @@ const openApp = a => {
     <div class="scroll" tabindex="-1" autofocus>
       <div class="dhead">${icon(a,'app-ic')}<h2 id="shTitle">${esc(a.name)}</h2>${a.tagline ? `<p>${esc(a.tagline)}</p>` : ''}
         <div class="ctas">${a.link ? `<a class="btn p" href="${esc(a.link)}" target="_blank" rel="noopener">Open ${esc(a.name)}</a>` : ''}<span class="chip" style="padding:8px 14px;font-size:13px;font-weight:600;color:${ST[a.status][1]}">${ST[a.status][0]}</span></div></div>
-      <div class="dvis">${a.device === 'glasses' ? `<div style="width:min(100%,620px);transform:translateY(16%)">${glassesSVG(a,'d')}</div>` : `<div style="transform:translateY(30%) scale(.8);transform-origin:bottom">${phoneHTML(a)}</div>`}</div>
+      ${PH(a)}${DG(a.diagram)}
       <div class="dbody">
         ${a.desc ? `<p><b>${esc(dot(a.name))}</b> ${esc(a.desc)}</p>` : ''}
         <div class="specs">${a.platforms.length ? spec('Platform', a.platforms.join(', ')) : ''}${a.year ? spec('Released', a.year) : ''}${spec('Status', ST[a.status][0])}${a.screens.length ? spec('Views', a.screens.length) : ''}</div>
@@ -727,6 +691,7 @@ const openApp = a => {
   const sc = sheet.querySelector('.scroll'); sc.scrollTop = 0; sc.focus({preventScroll:true});
   sheet.querySelectorAll('#x,[data-close]').forEach(b => b.addEventListener('click', () => sheet.close()));
   bindSheen(sheet);
+  wireAll(sheet); sheet.querySelectorAll('figure.dg').forEach(f => wireRO.observe(f));
 };
 sheet.addEventListener('close', () => { if (location.hash.startsWith('#app-')) history.replaceState(null, '', location.pathname + location.search + '#apps'); });
 sheet.addEventListener('click', e => { if (e.target === sheet) sheet.close(); });
@@ -738,12 +703,16 @@ const route = () => {
 addEventListener('hashchange', route);
 route();
 
+document.querySelectorAll('figure.dg').forEach(f => wireRO.observe(f));
+if (document.fonts) document.fonts.ready.then(() => wireAll(document));
+
 /* ---------- reveal on scroll ---------- */
 const rvs = document.querySelectorAll('.rv');
 if (reduce || !('IntersectionObserver' in window)) rvs.forEach(el => el.classList.add('in'));
 else {
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {rootMargin:'0px 0px -6% 0px'});
   rvs.forEach(el => io.observe(el));
+  document.addEventListener('transitionend', e => { if (e.target.querySelector && e.target.querySelector('figure.dg')) wireAll(e.target); });
 }
 }
 </script>
