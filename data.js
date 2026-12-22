@@ -13,6 +13,8 @@
     stack                      list of technologies
     link                       https:// address
     featured                   true for the one app shown at the top
+    screens                    optional: names of the app's main views, cycled on the device in the hero
+    device                     optional: 'glasses' or 'phone' (picked from platforms if left out)
 */
 window.SITE = {
   profile: {
@@ -45,6 +47,7 @@ window.SITE = {
       ],
       stack: ['JavaScript', 'HTML', 'Claude API'],
       link: 'https://dogfoofa.github.io',
+      screens: ['Status', 'Markets', 'Wire', 'Conflict', 'Disasters'],
       featured: true
     }
   ]
