@@ -682,7 +682,7 @@ const fcol = (h, items) => items.length ? `<div><h4>${h}</h4><ul>${items.join(''
 $('fCols').innerHTML = [
   fcol('Apps', APPS.map(a => `<li><a href="#app-${esc(a.id)}">${esc(a.name)}</a></li>`)),
   fcol('Platforms', PLATS.map(p => `<li><a href="#apps" data-plat="${esc(p)}">${esc(p)}</a></li>`)),
-  fcol('Explore', ['<li><a href="#featured">Featured</a></li>', F && F.features.length ? '<li><a href="#highlights">Highlights</a></li>' : '', '<li><a href="#apps">All apps</a></li>', APPS.length > 1 ? '<li><a href="#compare">Compare</a></li>' : '', '<li><a href="/farflung/">Farflung minigame</a></li>', '<li><a href="swimillion.html" class="egg" title="Dive in">Swimillion</a></li>'].filter(Boolean)),
+  fcol('Explore', ['<li><a href="#featured">Featured</a></li>', F && F.features.length ? '<li><a href="#highlights">Highlights</a></li>' : '', '<li><a href="#apps">All apps</a></li>', APPS.length > 1 ? '<li><a href="#compare">Compare</a></li>' : '', '<li><a href="swimillion.html" class="egg" title="Dive in">Swimillion</a></li>'].filter(Boolean)),
   fcol('Connect', links.map(l => { const u = safeUrl(l.value); return `<li>${u ? `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(l.label)}</a>` : esc(l.value)}</li>`; }))
 ].join('');
 $('fCols').addEventListener('click', e => { const a = e.target.closest('[data-plat]'); if (a && $('seg').children.length) { plat = a.dataset.plat; renderSeg(); renderGrid(); } });
