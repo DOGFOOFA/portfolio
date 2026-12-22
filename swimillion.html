@@ -83,9 +83,11 @@ input:focus{box-shadow:inset 0 0 0 2px var(--blue)}
 .lane .ripple{position:absolute;inset:0;background:repeating-linear-gradient(100deg,transparent 0 26px,rgba(255,255,255,.07) 26px 30px);animation:ripple 6s linear infinite}
 @keyframes ripple{to{background-position:120px 0}}
 .lane .wall{position:absolute;top:0;bottom:0;width:4px;background:rgba(255,255,255,.35)}
-.lane .wake{position:absolute;left:0;top:50%;height:22px;translate:0 -50%;width:0;border-radius:0 11px 11px 0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.28));transition:width 1.6s cubic-bezier(.3,.7,.3,1);-webkit-mask:repeating-linear-gradient(90deg,#000 0 10px,rgba(0,0,0,.45) 10px 16px);mask:repeating-linear-gradient(90deg,#000 0 10px,rgba(0,0,0,.45) 10px 16px)}
-.lane em{position:absolute;right:12px;top:50%;translate:0 -50%;font-style:normal;font-size:12px;font-weight:700;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.4);font-variant-numeric:tabular-nums}
-.swimmer{position:absolute;top:50%;left:0;width:72px;height:36px;margin-top:-18px;transition:left 1.6s cubic-bezier(.3,.7,.3,1);--stroke:1.5s;--kick:.5s}
+.lane .lapc{position:absolute;left:50%;top:50%;translate:-50% -50%;font-size:13px;font-weight:700;color:#fff;letter-spacing:.02em;text-shadow:0 1px 4px rgba(0,0,0,.45);font-variant-numeric:tabular-nums;opacity:0;transition:opacity .25s;pointer-events:none}
+.lane .lapc.on{opacity:1}
+.swimmer::before{content:"";position:absolute;right:56px;top:50%;width:0;height:18px;translate:0 -50%;border-radius:9px 0 0 9px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.35));transition:width .3s;-webkit-mask:repeating-linear-gradient(90deg,#000 0 8px,rgba(0,0,0,.4) 8px 13px);mask:repeating-linear-gradient(90deg,#000 0 8px,rgba(0,0,0,.4) 8px 13px)}
+.swimmer.go::before{width:60px}
+.swimmer{position:absolute;top:50%;left:0;width:72px;height:36px;margin-top:-18px;z-index:1;--stroke:1.5s;--kick:.5s}
 .swimmer.go{--stroke:.55s;--kick:.2s}
 .swimmer svg{width:100%;height:100%;overflow:visible;animation:bob calc(var(--stroke)/2) ease-in-out infinite alternate}
 .swimmer .arm{transform-box:view-box;animation:armT var(--stroke) linear infinite}
@@ -105,7 +107,8 @@ input:focus{box-shadow:inset 0 0 0 2px var(--blue)}
 @keyframes bob{from{transform:translateY(-1px)}to{transform:translateY(1px)}}
 /* laps on the start screen */
 .lane.laps{margin:22px 0 0}
-.lane.laps .swimmer{transition:none;animation:laps 9s linear infinite}
+.lane.laps .swimmer{animation:laps 9s linear infinite}
+.lane.laps .swimmer::before{display:none}
 .lane.laps .swimmer svg{transform-origin:50% 50%}
 @keyframes laps{0%{left:4px;transform:scaleX(1)}46%{left:calc(100% - 76px);transform:scaleX(1)}50%{left:calc(100% - 76px);transform:scaleX(-1)}96%{left:4px;transform:scaleX(-1)}100%{left:4px;transform:scaleX(1)}}
 [hidden]{display:none!important}
@@ -130,8 +133,8 @@ input:focus{box-shadow:inset 0 0 0 2px var(--blue)}
   </section>
 
   <section class="glass card" id="game" hidden>
-    <div class="hud"><span>Prompt <b id="num">1</b> of 7</span><span><b id="score">0</b> pts</span></div>
-    <div class="lane" aria-hidden="true"><div class="ripple"></div><div class="wall" style="right:0"></div><div class="wake" id="wake"></div><div class="swimmer" id="swimmer"><svg viewBox="0 0 64 32" aria-hidden="true"><g class="foam"><circle class="fz" cx="5" cy="12" r="2.2" fill="#fff"/><circle class="fz" cx="4" cy="20" r="2" fill="#fff"/><circle class="fz" cx="7" cy="16" r="1.6" fill="#fff"/></g><circle class="bub" cx="50" cy="9" r="1.6" fill="none" stroke="#fff" stroke-width=".8"/><circle class="bub" cx="50" cy="23" r="1.4" fill="none" stroke="#fff" stroke-width=".8"/><g class="leg t"><path d="M20 13.5 L7 12" stroke="#f2c7a5" stroke-width="3.4" stroke-linecap="round"/></g><g class="leg b"><path d="M20 18.5 L7 20" stroke="#f2c7a5" stroke-width="3.4" stroke-linecap="round"/></g><g class="arm b"><path d="M40 21 L54 21" stroke="#f2c7a5" stroke-width="3.2" stroke-linecap="round"/></g><ellipse cx="30" cy="16" rx="13" ry="6" fill="#12355b"/><ellipse cx="34" cy="16" rx="7" ry="5.2" fill="#f2c7a5"/><g class="arm t"><path d="M40 11 L54 11" stroke="#f2c7a5" stroke-width="3.2" stroke-linecap="round"/></g><circle cx="45.5" cy="16" r="5.2" fill="#ff375f"/><path d="M42.5 12.2 Q45.5 16 42.5 19.8" stroke="#1d1d1f" stroke-width="1" fill="none" opacity=".55"/></svg></div><em id="yards">0 yds</em></div>
+    <div class="hud"><span>Prompt <b id="num">1</b> of 7</span><span><b id="yards">0</b> yds · <b id="score">0</b> pts</span></div>
+    <div class="lane" aria-hidden="true"><div class="ripple"></div><div class="wall" style="right:0"></div><div class="swimmer" id="swimmer"><svg viewBox="0 0 64 32" aria-hidden="true"><g class="foam"><circle class="fz" cx="5" cy="12" r="2.2" fill="#fff"/><circle class="fz" cx="4" cy="20" r="2" fill="#fff"/><circle class="fz" cx="7" cy="16" r="1.6" fill="#fff"/></g><circle class="bub" cx="50" cy="9" r="1.6" fill="none" stroke="#fff" stroke-width=".8"/><circle class="bub" cx="50" cy="23" r="1.4" fill="none" stroke="#fff" stroke-width=".8"/><g class="leg t"><path d="M20 13.5 L7 12" stroke="#f2c7a5" stroke-width="3.4" stroke-linecap="round"/></g><g class="leg b"><path d="M20 18.5 L7 20" stroke="#f2c7a5" stroke-width="3.4" stroke-linecap="round"/></g><g class="arm b"><path d="M40 21 L54 21" stroke="#f2c7a5" stroke-width="3.2" stroke-linecap="round"/></g><ellipse cx="30" cy="16" rx="13" ry="6" fill="#12355b"/><ellipse cx="34" cy="16" rx="7" ry="5.2" fill="#f2c7a5"/><g class="arm t"><path d="M40 11 L54 11" stroke="#f2c7a5" stroke-width="3.2" stroke-linecap="round"/></g><circle cx="45.5" cy="16" r="5.2" fill="#ff375f"/><path d="M42.5 12.2 Q45.5 16 42.5 19.8" stroke="#1d1d1f" stroke-width="1" fill="none" opacity=".55"/></svg></div><span class="lapc" id="lapc"></span></div>
     <div id="ask">
       <p class="q" id="q"></p>
       <div class="timer" id="timer"><i id="tbar"></i></div>
@@ -272,24 +275,39 @@ const refreshHome = () => { const r = store.get(dailyKey());
 refreshHome();
 
 let S = null, timerId = 0, deadline = 0;
-const start = mode => { lastY = -1; S = { mode, date: today(), prompts: mode === 'daily' ? pick(rng(hash(today()))) : pick(Math.random), i: 0, results: [] }; show('game'); ask(); };
+const start = mode => { stopSwim(); side = 0; restAt(); $('lapc').classList.remove('on'); S = { mode, date: today(), prompts: mode === 'daily' ? pick(rng(hash(today()))) : pick(Math.random), i: 0, results: [] }; show('game'); ask(); };
 const total = k => S.results.reduce((t, r) => t + (r.tier >= 0 ? TIERS[r.tier][k] : 0), 0);
 const hud = () => { $('num').textContent = Math.min(S.i + 1, ROUNDS); $('score').textContent = total('points');
-  const y = total('yards'); $('yards').textContent = fmt(y) + ' yds'; swimTo(y); };
-/* the lane is a perfect 7,000-yard swim, eased so early yards still show; a scoring answer makes the swimmer sprint */
-let lastY = -1, goT = 0;
-const swimTo = y => { const sw = $('swimmer'), p = Math.min(1, Math.sqrt(y / (TIERS[5].yards * ROUNDS)));
-  sw.style.left = `calc((100% - 150px) * ${p.toFixed(4)} + 4px)`; $('wake').style.width = `calc((100% - 150px) * ${p.toFixed(4)} + 30px)`;
-  if (lastY >= 0 && y > lastY) { sw.classList.add('go'); clearTimeout(goT); goT = setTimeout(() => sw.classList.remove('go'), 1700); }
-  lastY = y; };
-const ask = () => { const p = S.prompts[S.i]; hud(); $('ask').hidden = false; $('reveal').hidden = true; $('q').textContent = p.q;
+  $('yards').textContent = fmt(total('yards')); };
+/* Short course: the lane is a 25-yard pool and one lap is one length, so 50 yards = 2 laps.
+   Long swims speed up so even 40 laps finish in about 7 seconds. */
+const LAP_YARDS = 25;
+let side = 0, swimRaf = 0, swimEnd = null;
+const restAt = () => { const sw = $('swimmer'); sw.style.left = side ? 'calc(100% - 76px)' : '4px'; sw.style.transform = side ? 'scaleX(-1)' : ''; };
+const stopSwim = () => { if (swimEnd) swimEnd(); };
+const swimLaps = yards => { stopSwim(); const n = Math.round(yards / LAP_YARDS); if (n < 1) return;
+  const sw = $('swimmer'), lc = $('lapc');
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { side = (side + n) % 2; restAt(); return; }
+  const per = Math.max(180, Math.min(1100, 7000 / n)), from = side, t0 = performance.now();
+  sw.classList.add('go'); sw.style.setProperty('--stroke', Math.max(.25, Math.min(.55, per / 2000)) + 's'); lc.classList.add('on');
+  swimEnd = () => { cancelAnimationFrame(swimRaf); swimEnd = null; side = (from + n) % 2; restAt();
+    sw.classList.remove('go'); sw.style.removeProperty('--stroke'); lc.textContent = `${n} lap${n > 1 ? 's' : ''} \u00b7 ${fmt(n * LAP_YARDS)} yds`; setTimeout(() => lc.classList.remove('on'), 1400); };
+  const step = now => { const t = (now - t0) / per; if (t >= n) return swimEnd();
+    const k = Math.floor(t), f = t - k, dir = (from + k) % 2, W = sw.parentElement.clientWidth - 80;
+    const e = f < .08 ? f / .08 * .04 : f > .92 ? .96 + (f - .92) / .08 * .04 : .04 + (f - .08) / .84 * .92;   // push off, cruise, touch
+    const x = dir === 0 ? e : 1 - e;
+    sw.style.left = (4 + x * W).toFixed(1) + 'px'; sw.style.transform = dir ? 'scaleX(-1)' : '';
+    lc.textContent = `Lap ${k + 1} of ${n}`; swimRaf = requestAnimationFrame(step); };
+  swimRaf = requestAnimationFrame(step); };
+addEventListener('resize', () => { if (!swimEnd) restAt(); });
+const ask = () => { const p = S.prompts[S.i]; stopSwim(); hud(); $('ask').hidden = false; $('reveal').hidden = true; $('q').textContent = p.q;
   $('a').value = ''; $('msg').textContent = ''; $('msg').className = 'msg'; $('a').focus();
   deadline = performance.now() + SECONDS * 1000; cancelAnimationFrame(timerId); tick(); };
 const tick = () => { const left = Math.max(0, deadline - performance.now()); $('tbar').style.transform = `scaleX(${left / (SECONDS * 1000)})`;
   $('timer').classList.toggle('low', left < 5000); if (left <= 0) return finish(null, 'Time! You missed the wall.'); timerId = requestAnimationFrame(tick); };
 const finish = (hit, why, typed) => { cancelAnimationFrame(timerId); const p = S.prompts[S.i];
   S.results.push({ q: p.q, answer: hit ? hit.label : (typed || ''), tier: hit ? hit.tier : -1 });
-  hud(); $('ask').hidden = true; $('reveal').hidden = false;
+  hud(); $('ask').hidden = true; $('reveal').hidden = false; if (hit) swimLaps(TIERS[hit.tier].yards);
   if (hit) { const t = TIERS[hit.tier]; $('rAns').textContent = hit.label; $('rTier').textContent = t.name; $('rTier').style.color = t.color; $('rPts').textContent = `+${t.points} points \u00b7 +${fmt(t.yards)} yards`; }
   else { $('rAns').textContent = why; $('rTier').textContent = 'No distance'; $('rTier').style.color = 'var(--faint)'; $('rPts').textContent = '+0 points'; }
   const rare = p.answers.filter(a => a.tier === 5 && (!hit || a !== hit)).sort(() => Math.random() - .5).slice(0, 3).map(a => a.label);
