@@ -111,19 +111,52 @@ svg{max-width:100%}
 .win{--r:28px;overflow:hidden}
 .tb{display:flex;align-items:center;gap:12px;height:52px;padding:0 18px;position:relative}
 .tb .t{position:absolute;left:50%;translate:-50% 0;font-size:13px;font-weight:600;opacity:.85;white-space:nowrap;max-width:50%;overflow:hidden;text-overflow:ellipsis}
-.lights{display:flex;gap:8px}
-.lights i,.lights button{width:12px;height:12px;border-radius:50%;background:rgba(255,255,255,.22);box-shadow:inset 0 0 0 .5px rgba(0,0,0,.2);border:0;padding:0;display:block}
-.win:hover .lights i:nth-child(1),.win:hover .lights button:nth-child(1){background:#ff5f57}
-.win:hover .lights i:nth-child(2),.win:hover .lights button:nth-child(2){background:#febc2e}
-.win:hover .lights i:nth-child(3),.win:hover .lights button:nth-child(3){background:#28c840}
 .tb .r{margin-left:auto;display:flex;gap:8px;align-items:center}
+.done{min-height:32px;padding:0 14px;border-radius:980px;border:0;background:var(--fill3);font-size:13px;font-weight:600;cursor:pointer;box-shadow:inset 0 1px 0 rgba(255,255,255,.35)}
+.done:hover{background:var(--blue);color:#fff}
+
+/* ---------- intro header ---------- */
+.intro{min-height:calc(100svh - 34px);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding-top:40px;padding-bottom:56px;position:relative}
+.who{font-size:15px;font-weight:600;color:var(--soft);display:inline-flex;align-items:center;gap:10px;padding:7px 14px 7px 8px;border-radius:980px;background:var(--fill2);box-shadow:inset 0 .5px 0 rgba(255,255,255,.35),inset 0 0 0 .5px rgba(255,255,255,.12);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px)}
+.who i{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:var(--blue);color:#fff;font-style:normal;font-size:12px;font-weight:700}
+.who:empty{display:none}
+.ititle{font-size:clamp(52px,10.5vw,132px);font-weight:700;letter-spacing:-.045em;line-height:.98;margin-top:26px;max-width:11ch}
+.ititle .w{display:inline-block;background:linear-gradient(100deg,var(--ink) 0%,var(--ink) 40%,color-mix(in srgb,var(--hue) 60%,#fff) 50%,var(--ink) 60%,var(--ink) 100%);background-size:250% 100%;background-position:100% 0;-webkit-background-clip:text;background-clip:text;color:transparent}
+.ilede{font-size:clamp(18px,2.1vw,24px);font-weight:500;color:var(--soft);max-width:30em;margin-top:26px;line-height:1.35}
+.ilede b{color:var(--ink);font-weight:600}
+.irot{margin-top:14px;font-size:15px;color:var(--faint);font-weight:500}
+.slot{display:inline-block;position:relative;vertical-align:bottom;height:1.5em;overflow:hidden;min-width:2ch;text-align:left}
+.slot span{display:inline-block;color:var(--ink);font-weight:600;transition:transform .5s cubic-bezier(.2,.8,.2,1),opacity .5s}
+.slot span.out{transform:translateY(-110%);opacity:0}
+.slot span.pre{transform:translateY(110%);opacity:0;transition:none}
+.ictas{margin-top:34px}
+.cue{position:absolute;bottom:22px;left:50%;translate:-50% 0;width:26px;height:42px;border-radius:14px;box-shadow:inset 0 0 0 1.5px var(--soft);opacity:.7}
+.cue span{position:absolute;left:50%;top:9px;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:var(--ink)}
+@media(prefers-reduced-motion:no-preference){
+  .js .intro .who,.js .intro .ilede,.js .intro .irot,.js .intro .ictas,.js .intro .cue{opacity:0;transform:translateY(18px);animation:rise .9s cubic-bezier(.2,.8,.2,1) forwards}
+  .js .intro .who{animation-delay:.05s}
+  .js .ititle .w{opacity:0;filter:blur(14px);transform:translateY(.35em) scale(.96);animation:word 1s cubic-bezier(.2,.8,.2,1) forwards,sheen 2.4s 1.7s ease-in-out forwards}
+  .js .ititle .w:nth-child(1){animation-delay:.2s,1.6s}
+  .js .ititle .w:nth-child(2){animation-delay:.45s,1.8s}
+  .js .ititle .w:nth-child(3){animation-delay:.7s,2s}
+  .js .intro .ilede{animation-delay:1.05s}
+  .js .intro .irot{animation-delay:1.25s}
+  .js .intro .ictas{animation-delay:1.35s}
+  .js .intro .cue{animation:rise .9s 1.8s cubic-bezier(.2,.8,.2,1) forwards}
+  .cue span{animation:cue 1.8s 2.6s ease-in-out infinite}
+}
+@keyframes rise{to{opacity:1;transform:none}}
+@keyframes word{to{opacity:1;filter:blur(0);transform:none}}
+@keyframes sheen{from{background-position:100% 0}to{background-position:0 0}}
+@keyframes cue{0%{transform:translateY(0);opacity:1}70%{transform:translateY(12px);opacity:0}100%{transform:translateY(0);opacity:0}}
+@media(max-height:620px){.intro{min-height:auto;padding-top:56px}.cue{display:none}}
 
 /* ---------- hero ---------- */
-.hero{padding-top:clamp(40px,7vw,90px)}
+.hero{padding-top:clamp(24px,4vw,48px)}
 .hero .win{text-align:center}
 .hero .body{padding:clamp(28px,5vw,56px) clamp(20px,5vw,64px) 0}
 .app-ic{width:clamp(76px,9vw,104px);height:clamp(76px,9vw,104px);border-radius:24%;margin:0 auto 22px}
-.hero h1{font-size:clamp(46px,8vw,92px);letter-spacing:-.035em}
+.hero .hn{font-size:clamp(46px,8vw,92px);letter-spacing:-.035em}
 .hero .tag{font-size:clamp(19px,2.4vw,26px);font-weight:500;margin-top:10px}
 .hero .sub{font-size:clamp(16px,1.6vw,19px);color:var(--soft);max-width:36em;margin:14px auto 26px}
 .ctas{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;align-items:center}
@@ -239,7 +272,6 @@ dialog .win{max-height:calc(100dvh - 60px);display:flex;flex-direction:column;--
 @media(prefers-color-scheme:light){:root:not([data-theme=dark]) dialog .win{--fill:rgba(255,255,255,.34)}}
 :root[data-theme=light] dialog .win{--fill:rgba(255,255,255,.34)}
 dialog .scroll{overflow:auto;outline:none}
-.lights button{cursor:pointer;width:14px;height:14px}
 .dhead{text-align:center;padding:10px 24px 0}
 .dhead h2{font-size:clamp(34px,5vw,50px);letter-spacing:-.03em}
 .dhead p{color:var(--soft);font-size:19px;margin-top:6px}
@@ -308,7 +340,7 @@ dialog .scroll{overflow:auto;outline:none}
 <header class="mb">
   <a class="mk" href="#top" aria-label="Home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7.5" height="7.5" rx="2.2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2.2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2.2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="3.75"/></svg><span id="brand">Apps</span></a>
   <nav class="items" aria-label="Sections">
-    <a href="#top">Featured</a><a href="#highlights" id="navHl">Highlights</a><a href="#apps">All apps</a><a href="#compare" id="navCmp" hidden>Compare</a><a href="#contact" id="navContact" hidden>Contact</a>
+    <a href="#featured">Featured</a><a href="#highlights" id="navHl">Highlights</a><a href="#apps">All apps</a><a href="#compare" id="navCmp" hidden>Compare</a><a href="#contact" id="navContact" hidden>Contact</a>
   </nav>
   <span class="sp"></span>
   <button class="ic" id="openSearch" aria-label="Search apps" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="7"/><path d="M21 21l-5.5-5.5"/></svg></button>
@@ -323,12 +355,20 @@ dialog .scroll{overflow:auto;outline:none}
 </div>
 
 <main id="top">
-  <section class="hero wrap">
+  <header class="intro wrap" id="intro">
+    <p class="who" id="iWho"></p>
+    <h1 class="ititle" id="iTitle" aria-label="Designed. Built. Shipped."><span class="w">Designed.</span> <span class="w">Built.</span> <span class="w">Shipped.</span></h1>
+    <p class="ilede" id="iLede">A growing collection of apps, each one designed, built and shipped by one developer.</p>
+    <p class="irot" id="iRot" hidden><span id="iRotPre">Now showing</span> <span class="slot"><span id="iRotWord"></span></span></p>
+    <div class="ctas ictas"><a class="btn p" href="#apps">Browse apps</a><a class="btn g" href="#featured" id="iFeat">See the featured app</a></div>
+    <a class="cue" href="#featured" aria-label="Scroll to the featured app"><span></span></a>
+  </header>
+  <section class="hero wrap" id="featured">
     <div class="glass win rv" id="heroWin">
-      <div class="tb"><span class="lights" aria-hidden="true"><i></i><i></i><i></i></span><span class="t" id="hTitle">Apps</span></div>
+      <div class="tb"><span class="t" id="hTitle">Apps</span></div>
       <div class="body">
         <div id="hIcon"></div>
-        <h1 id="hName">Apps</h1>
+        <h2 class="hn" id="hName">Apps</h2>
         <p class="tag" id="hTag">New apps are on the way.</p>
         <p class="sub" id="hSub"></p>
         <div class="ctas" id="hCtas"></div>
@@ -355,7 +395,6 @@ dialog .scroll{overflow:auto;outline:none}
     <p class="lede rv" id="appsLede">Every app, in one place.</p>
     <div class="glass win appwin rv">
       <div class="tb">
-        <span class="lights" aria-hidden="true"><i></i><i></i><i></i></span>
         <span class="t">Applications</span>
         <div class="r" id="tools" hidden>
           <div class="seg" id="seg" role="group" aria-label="Filter by platform"></div>
@@ -372,14 +411,14 @@ dialog .scroll{overflow:auto;outline:none}
   <section class="sec wrap" id="compare" hidden>
     <h2 class="h2 rv">Which app is for you?</h2>
     <div class="glass win cmpwin rv">
-      <div class="tb"><span class="lights" aria-hidden="true"><i></i><i></i><i></i></span><span class="t">Compare</span></div>
+      <div class="tb"><span class="t">Compare</span></div>
       <div class="cmp"><table id="cmpTable"></table></div>
     </div>
   </section>
 
   <section class="sec wrap" id="contact" hidden>
     <div class="glass win rv">
-      <div class="tb"><span class="lights" aria-hidden="true"><i></i><i></i><i></i></span><span class="t">Contact</span></div>
+      <div class="tb"><span class="t">Contact</span></div>
       <div class="contact">
         <h2 class="h2">Say hello.</h2>
         <p class="lede" id="bio"></p>
@@ -502,6 +541,25 @@ const tick = () => { $('clock').textContent = new Date().toLocaleString([], {wee
 tick(); setInterval(tick, 15000);
 if (hasContact) { $('navContact').hidden = false; }
 
+/* ---------- intro header ---------- */
+if (name) $('iWho').innerHTML = `<i>${esc(name[0].toUpperCase())}</i>${esc(name)}`;
+if (P.headline) { $('iTitle').textContent = ''; $('iTitle').setAttribute('aria-label', P.headline);
+  $('iTitle').innerHTML = String(P.headline).split(/\s+/).map(w => `<span class="w">${esc(w)}</span>`).join(' '); }
+if (P.intro) $('iLede').textContent = P.intro;
+else if (APPS.length) $('iLede').innerHTML = `A growing collection of apps for <b>${esc(PLATS.slice(0,3).join(', '))}</b>${PLATS.length > 3 ? ' and more' : ''}, designed, built and shipped by one developer.`;
+if (F) $('iFeat').textContent = `See ${F.name}`; else $('iFeat').hidden = true;
+const rotWords = APPS.length > 1 ? APPS.map(a => a.name) : (F ? F.screens.map(v => `${F.name} \u00b7 ${v}`) : []);
+if (rotWords.length > 1) {
+  $('iRot').hidden = false;
+  $('iRotPre').textContent = APPS.length > 1 ? 'Featuring' : 'Inside';
+  let ri = 0; const w = $('iRotWord'); w.textContent = rotWords[0];
+  if (!reduce) setInterval(() => {
+    w.classList.add('out');
+    setTimeout(() => { ri = (ri + 1) % rotWords.length; w.textContent = rotWords[ri]; w.classList.remove('out'); w.classList.add('pre');
+      requestAnimationFrame(() => requestAnimationFrame(() => w.classList.remove('pre'))); }, 450);
+  }, 2600);
+}
+
 /* ---------- hero window ---------- */
 if (!F) {
   $('hName').textContent = P.headline || 'Apps';
@@ -614,14 +672,14 @@ const fcol = (h, items) => items.length ? `<div><h4>${h}</h4><ul>${items.join(''
 $('fCols').innerHTML = [
   fcol('Apps', APPS.map(a => `<li><a href="#app-${esc(a.id)}">${esc(a.name)}</a></li>`)),
   fcol('Platforms', PLATS.map(p => `<li><a href="#apps" data-plat="${esc(p)}">${esc(p)}</a></li>`)),
-  fcol('Explore', ['<li><a href="#top">Featured</a></li>', F && F.features.length ? '<li><a href="#highlights">Highlights</a></li>' : '', '<li><a href="#apps">All apps</a></li>', APPS.length > 1 ? '<li><a href="#compare">Compare</a></li>' : ''].filter(Boolean)),
+  fcol('Explore', ['<li><a href="#featured">Featured</a></li>', F && F.features.length ? '<li><a href="#highlights">Highlights</a></li>' : '', '<li><a href="#apps">All apps</a></li>', APPS.length > 1 ? '<li><a href="#compare">Compare</a></li>' : ''].filter(Boolean)),
   fcol('Connect', links.map(l => { const u = safeUrl(l.value); return `<li>${u ? `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(l.label)}</a>` : esc(l.value)}</li>`; }))
 ].join('');
 $('fCols').addEventListener('click', e => { const a = e.target.closest('[data-plat]'); if (a && $('seg').children.length) { plat = a.dataset.plat; renderSeg(); renderGrid(); } });
 
 /* ---------- spotlight search ---------- */
 let sel = 0;
-const sections = [['#top','Featured'], ...(F && F.features.length ? [['#highlights','Highlights']] : []), ['#apps','All apps'], ...(APPS.length > 1 ? [['#compare','Compare apps']] : []), ...(hasContact ? [['#contact','Contact']] : [])];
+const sections = [['#intro','Introduction'], ['#featured','Featured'], ...(F && F.features.length ? [['#highlights','Highlights']] : []), ['#apps','All apps'], ...(APPS.length > 1 ? [['#compare','Compare apps']] : []), ...(hasContact ? [['#contact','Contact']] : [])];
 const mark = () => $('sqList').querySelectorAll('a').forEach((a,i) => a.classList.toggle('sel', i === sel));
 const fillSpot = () => {
   const q = $('sq').value.trim().toLowerCase();
@@ -675,7 +733,7 @@ const openApp = a => {
   sheet.style.setProperty('--hue', a.color);
   const spec = (k, v) => `<div class="chip">${k}<b>${esc(v)}</b></div>`;
   sheet.innerHTML = `<div class="glass win">
-    <div class="tb"><span class="lights"><button id="x" aria-label="Close"></button><button aria-label="Close" data-close></button><button aria-hidden="true" tabindex="-1"></button></span><span class="t">${esc(a.name)}</span></div>
+    <div class="tb"><span class="t">${esc(a.name)}</span><div class="r"><button class="done" id="x">Done</button></div></div>
     <div class="scroll" tabindex="-1" autofocus>
       <div class="dhead">${icon(a,'app-ic')}<h2 id="shTitle">${esc(a.name)}</h2>${a.tagline ? `<p>${esc(a.tagline)}</p>` : ''}
         <div class="ctas">${a.link ? `<a class="btn p" href="${esc(a.link)}" target="_blank" rel="noopener">Open ${esc(a.name)}</a>` : ''}<span class="chip" style="padding:8px 14px;font-size:13px;font-weight:600;color:${ST[a.status][1]}">${ST[a.status][0]}</span></div></div>
@@ -690,7 +748,7 @@ const openApp = a => {
     </div></div>`;
   if (!sheet.open) sheet.showModal();
   const sc = sheet.querySelector('.scroll'); sc.scrollTop = 0; sc.focus({preventScroll:true});
-  sheet.querySelectorAll('#x,[data-close]').forEach(b => b.addEventListener('click', () => sheet.close()));
+  $('x').addEventListener('click', () => sheet.close());
   bindSheen(sheet);
   wireAll(sheet); sheet.querySelectorAll('figure.dg').forEach(f => wireRO.observe(f));
 };
