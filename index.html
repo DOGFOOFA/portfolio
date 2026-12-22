@@ -121,6 +121,7 @@ svg{max-width:100%}
 .who i{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:var(--blue);color:#fff;font-style:normal;font-size:12px;font-weight:700}
 .who:empty{display:none}
 .ititle{font-size:clamp(52px,10.5vw,132px);font-weight:700;letter-spacing:-.045em;line-height:.98;margin-top:26px;max-width:11ch}
+.ititle .w.nm{background-image:linear-gradient(100deg,var(--hue) 0%,color-mix(in srgb,var(--hue) 45%,#b18cff) 45%,#fff 50%,color-mix(in srgb,var(--hue) 45%,#b18cff) 55%,var(--hue) 100%)}
 .ititle .w{display:inline-block;background:linear-gradient(100deg,var(--ink) 0%,var(--ink) 40%,color-mix(in srgb,var(--hue) 60%,#fff) 50%,var(--ink) 60%,var(--ink) 100%);background-size:250% 100%;background-position:100% 0;-webkit-background-clip:text;background-clip:text;color:transparent}
 .ilede{font-size:clamp(18px,2.1vw,24px);font-weight:500;color:var(--soft);max-width:30em;margin-top:26px;line-height:1.35}
 .ilede b{color:var(--ink);font-weight:600}
@@ -544,7 +545,9 @@ if (hasContact) { $('navContact').hidden = false; }
 /* ---------- intro header ---------- */
 if (name) $('iWho').innerHTML = `<i>${esc(name[0].toUpperCase())}</i>${esc(name)}`;
 if (P.headline) { $('iTitle').textContent = ''; $('iTitle').setAttribute('aria-label', P.headline);
-  $('iTitle').innerHTML = String(P.headline).split(/\s+/).map(w => `<span class="w">${esc(w)}</span>`).join(' '); }
+  const nm = name.toLowerCase();
+  $('iTitle').innerHTML = String(P.headline).split(/\s+/).map(w => `<span class="w${nm && w.toLowerCase().replace(/[^\w]/g,'') === nm.replace(/[^\w]/g,'') ? ' nm' : ''}">${esc(w)}</span>`).join(' ');
+  if (nm && String(P.headline).toLowerCase().includes(nm)) $('iWho').hidden = true; }
 if (P.intro) $('iLede').textContent = P.intro;
 else if (APPS.length) $('iLede').innerHTML = `A growing collection of apps for <b>${esc(PLATS.slice(0,3).join(', '))}</b>${PLATS.length > 3 ? ' and more' : ''}, designed, built and shipped by one developer.`;
 if (F) $('iFeat').textContent = `See ${F.name}`; else $('iFeat').hidden = true;
