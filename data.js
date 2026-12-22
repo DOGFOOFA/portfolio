@@ -24,8 +24,8 @@
 window.SITE = {
   profile: {
     name: 'DogFoofa',
-    headline: "Hi, I'm DogFoofa.",
-    intro: 'I design and build apps for smart glasses and the web. My latest, A.D.A.M., puts world news, markets and global events on Meta Ray-Ban Display glasses.',
+    headline: 'DogFoofa',
+    intro: false,                // false = show only the headline at the top
     bio: '',
     links: [
       // { label: 'GitHub', value: 'https://github.com/yourname' },
