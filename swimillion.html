@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Swimillion</title>
+<meta name="description" content="Swimillion: seven prompts, and the rarer your answer, the further you swim.">
+<meta name="claude:search" content="Swimillion, a swimming-themed trivia word game. Answer seven category prompts against a timer; rarer answers score more points and swim more yards, ranked in tiers from Swimming Lessons to Phelps In The Flesh. Daily swim plus practice mode, with a shareable result.">
+<meta name="robots" content="noindex">
+<style>
+:root{color-scheme:dark;--ink:#f4f7ff;--soft:rgba(235,242,255,.72);--faint:rgba(235,242,255,.5);--line:rgba(255,255,255,.14);--fill:rgba(20,40,70,.22);--fill2:rgba(255,255,255,.08);--fill3:rgba(255,255,255,.14);--blue:#0a84ff;--water:#0b3b66;--deep:#061a33;--lane:#ffffff}
+@media(prefers-color-scheme:light){:root{color-scheme:light;--ink:#0c1a2c;--soft:rgba(12,26,44,.7);--faint:rgba(12,26,44,.5);--line:rgba(12,26,44,.12);--fill:rgba(255,255,255,.32);--fill2:rgba(255,255,255,.4);--fill3:rgba(255,255,255,.6);--water:#7cc8f0;--deep:#d4ecfa}}
+*{box-sizing:border-box;margin:0}
+html,body{min-height:100%}
+body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Inter","Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--deep);-webkit-font-smoothing:antialiased;line-height:1.45}
+.pool{position:fixed;inset:0;z-index:-1;background:
+  repeating-linear-gradient(90deg,transparent 0 calc(12.5% - 3px),rgba(255,255,255,.07) calc(12.5% - 3px) 12.5%),
+  radial-gradient(60% 50% at 20% 10%,color-mix(in srgb,var(--water) 90%,#3af) 0,transparent 70%),
+  radial-gradient(60% 60% at 85% 90%,color-mix(in srgb,var(--water) 80%,#0fd) 0,transparent 70%),
+  linear-gradient(180deg,var(--water),var(--deep))}
+.pool::after{content:"";position:absolute;inset:-20%;background:radial-gradient(closest-side,rgba(255,255,255,.08),transparent) 0 0/180px 120px;animation:caustic 14s linear infinite;mix-blend-mode:screen;opacity:.8}
+@keyframes caustic{to{transform:translate(180px,120px)}}
+a{color:inherit}
+button{font:inherit;color:inherit}
+.wrap{max-width:720px;margin:0 auto;padding:max(18px,env(safe-area-inset-top)) 18px 40px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:22px}
+.top a{font-size:14px;color:var(--soft);text-decoration:none}
+.top a:hover{color:var(--ink)}
+.logo{font-weight:800;letter-spacing:-.03em;font-size:20px}
+.glass{background:var(--fill);-webkit-backdrop-filter:blur(30px) saturate(190%);backdrop-filter:blur(30px) saturate(190%);border-radius:26px;box-shadow:0 20px 50px -24px rgba(0,0,0,.55),inset 0 0 0 .5px var(--line),inset 0 1px 0 rgba(255,255,255,.18)}
+.card{padding:clamp(20px,4vw,34px)}
+h1{font-size:clamp(44px,10vw,76px);font-weight:800;letter-spacing:-.045em;line-height:1.05;padding-bottom:.08em;background:linear-gradient(100deg,#5ad1ff,#8aa8ff 60%,#c49bff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lede{font-size:18px;color:var(--soft);margin-top:8px;max-width:34em}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 22px;border-radius:980px;border:0;font-weight:600;font-size:16px;cursor:pointer;text-decoration:none;transition:transform .15s,background .2s}
+.btn:active{transform:scale(.97)}
+.btn.p{background:var(--blue);color:#fff;box-shadow:0 10px 24px -10px var(--blue)}
+.btn.g{background:var(--fill3);box-shadow:inset 0 0 0 .5px var(--line)}
+.btn:disabled{opacity:.5;cursor:default}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.tiers{margin-top:26px;display:grid;gap:6px}
+.tier{display:grid;grid-template-columns:28px 1fr auto auto;gap:12px;align-items:center;padding:9px 12px;border-radius:12px;background:var(--fill2);font-size:14px}
+.tier b{font-weight:600}
+.tier span{color:var(--soft);font-variant-numeric:tabular-nums;text-align:right}
+.dot{width:14px;height:14px;border-radius:4px;justify-self:center}
+.small{font-size:13px;color:var(--faint);margin-top:14px}
+/* game */
+.hud{display:flex;justify-content:space-between;align-items:center;font-size:14px;color:var(--soft);font-variant-numeric:tabular-nums;margin-bottom:12px}
+.hud b{color:var(--ink)}
+.laneBar{position:relative;height:30px;border-radius:10px;background:rgba(255,255,255,.08);overflow:hidden;box-shadow:inset 0 0 0 .5px var(--line);margin-bottom:18px}
+.laneBar::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 9px,rgba(255,255,255,.35) 9px 13px) 0 50%/100% 3px no-repeat}
+.laneBar i{position:absolute;inset:0 auto 0 0;width:0;background:linear-gradient(90deg,#1a9fff,#5ad1ff);transition:width .9s cubic-bezier(.2,.8,.2,1);border-radius:10px}
+.laneBar em{position:absolute;right:10px;top:50%;translate:0 -50%;font-style:normal;font-size:12px;font-weight:600;color:var(--ink)}
+.q{font-size:clamp(24px,5vw,34px);font-weight:700;letter-spacing:-.02em;line-height:1.15}
+.timer{height:6px;border-radius:3px;background:rgba(255,255,255,.12);margin:18px 0;overflow:hidden}
+.timer i{display:block;height:100%;width:100%;background:var(--blue);transform-origin:left;border-radius:3px}
+.timer.low i{background:#ff453a}
+form{display:flex;gap:10px}
+input{flex:1;min-width:0;min-height:52px;padding:0 18px;border-radius:16px;border:0;font:inherit;font-size:18px;color:var(--ink);background:var(--fill3);box-shadow:inset 0 0 0 .5px var(--line);outline:none}
+input:focus{box-shadow:inset 0 0 0 2px var(--blue)}
+.msg{min-height:22px;font-size:14px;color:var(--soft);margin-top:10px}
+.msg.bad{color:#ff8a80}
+.shake{animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-6px)}50%{transform:translateX(6px)}75%{transform:translateX(-3px)}}
+.reveal{text-align:center;padding:10px 0 4px}
+.reveal .ans{font-size:15px;color:var(--soft)}
+.reveal .tn{font-size:clamp(28px,6vw,40px);font-weight:800;letter-spacing:-.03em;margin-top:6px;animation:pop .5s cubic-bezier(.2,.9,.3,1.3)}
+.reveal .pts{font-size:15px;color:var(--soft);margin-top:4px;font-variant-numeric:tabular-nums}
+.reveal .rare{font-size:13px;color:var(--faint);margin-top:16px}
+@keyframes pop{from{transform:scale(.6);opacity:0}}
+/* results */
+.big{display:flex;gap:12px;margin:22px 0}
+.big div{flex:1;padding:16px;border-radius:18px;background:var(--fill2);text-align:center}
+.big b{display:block;font-size:clamp(28px,6vw,40px);font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.big span{font-size:13px;color:var(--soft)}
+.list{display:grid;gap:6px}
+.list div{display:grid;grid-template-columns:14px 1fr auto;gap:12px;align-items:center;padding:10px 12px;border-radius:12px;background:var(--fill2);font-size:14px}
+.list small{display:block;color:var(--faint);font-size:12px}
+.list span{color:var(--soft);font-variant-numeric:tabular-nums;text-align:right;font-size:13px}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="pool" aria-hidden="true"></div>
+<div class="wrap">
+  <div class="top"><span class="logo">Swimillion</span><a href="./">&larr; Back to DogFoofa</a></div>
+
+  <section class="glass card" id="home">
+    <h1>Swimillion</h1>
+    <p class="lede">Seven prompts. Answer each before the clock runs out. The rarer your answer, the further you swim.</p>
+    <div class="row">
+      <button class="btn p" id="daily">Daily swim</button>
+      <button class="btn g" id="practice">Practice</button>
+    </div>
+    <p class="small" id="dailyNote"></p>
+    <div class="tiers" id="tiers"></div>
+  </section>
+
+  <section class="glass card" id="game" hidden>
+    <div class="hud"><span>Prompt <b id="num">1</b> of 7</span><span><b id="score">0</b> pts</span></div>
+    <div class="laneBar" aria-hidden="true"><i id="lane"></i><em id="yards">0 yds</em></div>
+    <div id="ask">
+      <p class="q" id="q"></p>
+      <div class="timer" id="timer"><i id="tbar"></i></div>
+      <form id="f" autocomplete="off"><input id="a" placeholder="Your answer" aria-label="Your answer" autocapitalize="off" spellcheck="false"><button class="btn p" type="submit">Swim</button></form>
+      <div class="msg" id="msg" aria-live="polite"></div>
+      <div class="row" style="margin-top:8px"><button class="btn g" id="pass" type="button">Pass</button></div>
+    </div>
+    <div class="reveal" id="reveal" hidden>
+      <p class="ans" id="rAns"></p>
+      <p class="tn" id="rTier"></p>
+      <p class="pts" id="rPts"></p>
+      <p class="rare" id="rRare"></p>
+      <div class="row" style="justify-content:center"><button class="btn p" id="next">Next</button></div>
+    </div>
+  </section>
+
+  <section class="glass card" id="done" hidden>
+    <p class="small" style="margin:0" id="dTitle"></p>
+    <h2 class="q" id="dRank" style="margin-top:6px"></h2>
+    <div class="big"><div><b id="dYds">0</b><span>yards swum</span></div><div><b id="dPts">0</b><span>points of 700</span></div></div>
+    <div class="list" id="dList"></div>
+    <div class="row"><button class="btn p" id="share">Copy result</button><button class="btn g" id="again">Practice swim</button><button class="btn g" id="homeBtn">Home</button></div>
+    <p class="msg" id="shareMsg"></p>
+  </section>
+</div>
+
+<script>
+/* Scoring tiers, from the most common answers to the rarest. Rename them here. */
+const TIERS = [
+  { name: 'Swimming Lessons',    points: 10,  yards: 25,   color: '#9fb3c8' },
+  { name: 'Lane 8',              points: 15,  yards: 50,   color: '#5ad1ff' },
+  { name: 'Sub 30 50 Free',      points: 30,  yards: 100,  color: '#34c759' },
+  { name: 'Junior Varsity',      points: 60,  yards: 200,  color: '#ffd60a' },
+  { name: 'Varsity',             points: 85,  yards: 400,  color: '#ff9f0a' },
+  { name: 'Phelps In The Flesh', points: 100, yards: 1000, color: '#bf5af2' }
+];
+const SECONDS = 20, ROUNDS = 7;
+
+/* Prompts. Each answer list runs from the most common tier to the rarest, separated by |.
+   Answers are separated by commas; alternative spellings by /. */
+const PROMPTS = [
+ ['Name a US state.',
+  'California,Texas,Florida,New York,Hawaii|Alaska,Washington,Ohio,Georgia,Arizona,Colorado,Michigan,Illinois,Nevada|Oregon,Pennsylvania,Tennessee,North Carolina,Virginia,New Jersey,Massachusetts,Utah,Louisiana,Minnesota|Kentucky,Alabama,South Carolina,Missouri,Indiana,Wisconsin,Oklahoma,Kansas,Iowa,Maine,Montana,Idaho,Connecticut,Maryland|Arkansas,Mississippi,Nebraska,New Mexico,Wyoming,Vermont,New Hampshire,West Virginia,North Dakota,South Dakota|Delaware,Rhode Island'],
+ ['Name a planet, dwarf planet or moon in our solar system.',
+  'Earth,Mars,Jupiter,Saturn,Pluto,Moon/The Moon/Luna|Venus,Mercury,Neptune,Uranus|Titan,Europa,Ceres,Io,Ganymede|Callisto,Phobos,Deimos,Enceladus,Triton,Eris|Charon,Haumea,Makemake,Miranda,Oberon,Titania|Sedna,Quaoar,Mimas,Iapetus,Rhea,Dione,Tethys,Hyperion,Umbriel,Ariel,Nereid,Proteus,Amalthea,Gonggong,Orcus'],
+ ['Name a sport played with a ball.',
+  'Soccer,Basketball,Baseball,Tennis|Volleyball,Golf,Football/American football,Softball,Rugby|Cricket,Bowling,Water polo,Dodgeball,Pickleball,Kickball|Ping pong/Table tennis,Handball,Lacrosse,Racquetball,Squash,Billiards/Pool|Polo,Field hockey,Croquet,Netball,Bocce,Wallyball|Sepak takraw,Hurling,Jai alai/Pelota,Gaelic football,Korfball,Petanque,Australian rules football/Aussie rules,Teqball,Goalball'],
+ ['Name something you would find at a swimming pool.',
+  'Water,Lifeguard,Diving board,Towel,Swimsuit|Goggles,Pool noodle/Noodle,Ladder,Chlorine,Lane line/Lane rope,Kickboard,Water slide/Slide|Swim cap/Cap,Flip flops,Sunscreen,Deep end,Shallow end,Starting block/Blocks,Locker room,Shower,Pool deck/Deck,Inner tube/Float,Life jacket/Life vest|Pace clock,Backstroke flags,Lounge chair,Umbrella,Snack bar/Concession stand,Hot tub,Drain,Filter,Skimmer/Pool skimmer,Floaties/Water wings/Arm floaties|Touchpad,Bleachers,Whistle,Lifeguard chair/Lifeguard stand,Rescue tube,Gutter,Fins/Flippers,Pull buoy,Scoreboard|Hand paddles/Paddles,Snorkel,Pool vacuum,Leaf net,Wave machine,Diving brick,Lane line reel,Recall rope/False start rope,Shepherds crook,AED'],
+ ['Name a fruit.',
+  'Apple,Banana,Orange,Strawberry,Grape|Watermelon,Pineapple,Mango,Peach,Pear,Cherry,Blueberry,Lemon|Kiwi,Raspberry,Lime,Plum,Cantaloupe,Coconut,Grapefruit,Blackberry,Avocado,Tomato,Pomegranate|Papaya,Apricot,Honeydew,Nectarine,Fig,Cranberry,Tangerine,Clementine,Dragon fruit,Passion fruit|Guava,Lychee,Persimmon,Kumquat,Date,Starfruit,Plantain,Gooseberry,Elderberry,Mulberry,Jackfruit,Quince|Durian,Rambutan,Mangosteen,Pawpaw,Loquat,Feijoa,Salak,Cherimoya,Soursop,Longan,Jabuticaba,Ackee,Huckleberry,Yuzu,Tamarind,Medlar'],
+ ['Name an ocean animal.',
+  'Shark,Dolphin,Whale,Fish,Octopus|Jellyfish,Starfish/Sea star,Crab,Seal,Sea turtle/Turtle,Squid,Lobster,Stingray|Clownfish,Sea lion,Orca/Killer whale,Seahorse,Shrimp,Eel,Walrus,Manatee,Coral,Clam,Oyster,Tuna|Narwhal,Manta ray,Pufferfish,Swordfish,Sea urchin,Sea otter/Otter,Barracuda,Penguin,Krill,Sardine|Anglerfish,Hammerhead/Hammerhead shark,Beluga,Marlin,Moray eel,Sea cucumber,Nudibranch,Barnacle,Mussel,Scallop,Dugong,Plankton,Sea anemone/Anemone|Blobfish,Vampire squid,Cuttlefish,Mantis shrimp,Lamprey,Oarfish,Sunfish/Mola,Hagfish,Giant isopod/Isopod,Sea pen,Siphonophore,Wobbegong,Frogfish,Leafy sea dragon/Sea dragon,Coelacanth,Grouper,Halibut'],
+ ['Name a country in Europe.',
+  'France,Germany,Italy,Spain,England/United Kingdom/UK/Britain|Portugal,Greece,Ireland,Netherlands/Holland,Switzerland,Russia,Poland,Sweden,Norway|Belgium,Austria,Denmark,Finland,Ukraine,Scotland,Iceland,Croatia,Czech Republic/Czechia|Hungary,Romania,Serbia,Turkey,Bulgaria,Wales,Luxembourg,Monaco,Slovakia|Slovenia,Estonia,Latvia,Lithuania,Belarus,Bosnia and Herzegovina/Bosnia,Albania,Malta,Montenegro,Cyprus,Vatican City/Vatican|Liechtenstein,Andorra,San Marino,Moldova,North Macedonia/Macedonia,Kosovo'],
+ ['Name a color.',
+  'Red,Blue,Green,Yellow,Purple,Orange,Black|Pink,White,Brown,Gray/Grey|Teal,Turquoise,Gold,Silver,Navy,Maroon,Magenta,Violet,Indigo,Beige,Cyan|Lavender,Burgundy,Coral,Lime,Tan,Crimson,Olive,Peach,Mint,Aqua,Scarlet|Fuchsia,Chartreuse,Mauve,Periwinkle,Amber,Ivory,Khaki,Salmon,Taupe,Ochre,Sienna,Cerulean,Emerald,Sapphire,Ruby,Plum|Vermilion,Puce,Cerise,Celadon,Viridian,Gamboge,Wenge,Eggplant,Sepia,Umber,Cobalt,Ultramarine,Carmine,Heliotrope,Glaucous,Xanadu'],
+ ['Name a musical instrument.',
+  'Guitar,Piano,Drums,Violin|Trumpet,Flute,Saxophone,Bass guitar/Bass,Cello,Clarinet,Ukulele|Harp,Trombone,Tuba,Harmonica,Keyboard,Banjo,Xylophone,Tambourine,Oboe,Recorder|French horn,Viola,Accordion,Triangle,Bagpipes,Double bass/Upright bass,Organ,Mandolin,Cymbals,Bongos|Bassoon,Piccolo,Glockenspiel,Marimba,Sitar,Didgeridoo,Kazoo,Timpani,Harpsichord,Euphonium,Cowbell,Steel drum/Steelpan|Theremin,Hurdy gurdy,Oud,Erhu,Koto,Shamisen,Kalimba,Dulcimer,Zither,Balalaika,Bodhran,Tabla,Ocarina,Lute,Sousaphone,Celesta,Vibraphone'],
+ ['Name a dog breed.',
+  'Golden retriever,Labrador/Lab/Labrador retriever,German shepherd,Poodle,Chihuahua,Pug,Bulldog|Husky/Siberian husky,Beagle,Dachshund,Corgi,Pit bull,Rottweiler,Shih tzu|Boxer,Great Dane,Border collie,Yorkie/Yorkshire terrier,Doberman,French bulldog,Dalmatian,Australian shepherd,Pomeranian,Maltese|Shiba inu,Bernese mountain dog,Saint Bernard/St Bernard,Greyhound,Cocker spaniel,Collie,Mastiff,Jack Russell/Jack Russell terrier,Basset hound,Bichon frise,Cavalier King Charles spaniel,Schnauzer|Akita,Samoyed,Newfoundland,Alaskan malamute/Malamute,Weimaraner,Whippet,Chow chow,Shar pei,Bloodhound,Papillon,Vizsla,Rhodesian ridgeback,Boston terrier|Xoloitzcuintli,Basenji,Komondor,Puli,Borzoi,Saluki,Otterhound,Leonberger,Lagotto Romagnolo,Affenpinscher,Bedlington terrier,Catahoula,Kooikerhondje,Azawakh,Briard,Keeshond'],
+ ['Name a vegetable.',
+  'Carrot,Broccoli,Potato,Lettuce,Corn|Spinach,Celery,Onion,Cucumber,Peas,Green beans,Tomato,Cauliflower|Bell pepper/Pepper,Zucchini,Cabbage,Asparagus,Kale,Sweet potato,Garlic,Mushroom,Eggplant,Brussels sprouts|Beet,Radish,Artichoke,Squash,Pumpkin,Okra,Leek,Turnip,Yam,Bok choy,Scallion/Green onion|Parsnip,Rutabaga,Kohlrabi,Swiss chard/Chard,Arugula,Endive,Fennel,Jicama,Shallot,Edamame,Collard greens/Collards|Celeriac,Salsify,Romanesco,Daikon,Fiddlehead,Sunchoke/Jerusalem artichoke,Taro,Cassava,Watercress,Radicchio,Tomatillo,Mizuna,Burdock,Chayote'],
+ ['Name a Greek god or goddess.',
+  'Zeus,Poseidon,Hades|Athena,Aphrodite,Apollo,Ares,Hermes|Hera,Artemis,Hephaestus,Dionysus,Demeter|Persephone,Hestia,Eros,Nike,Gaia,Cronus/Kronos|Nyx,Hecate,Helios,Selene,Eos,Pan,Iris,Hypnos,Thanatos,Nemesis,Uranus|Tyche,Hebe,Morpheus,Asclepius,Eris,Rhea,Oceanus,Themis,Mnemosyne,Erebus,Chaos,Hyperion,Boreas,Zephyrus,Triton,Aether,Ananke'],
+ ['Name a vehicle.',
+  'Car,Bus,Bicycle/Bike,Train,Airplane/Plane|Truck,Motorcycle,Boat,Helicopter,Taxi,Scooter,Skateboard,Subway|Van,SUV,Ship,Tractor,Golf cart,Ambulance,Fire truck,Jet ski,Canoe,Kayak,Tram|Hot air balloon,Rocket,Submarine,Sailboat,Limousine/Limo,Yacht,Unicycle,Segway,ATV,Snowmobile,Monorail|Blimp,Gondola,Hovercraft,Rickshaw,Tank,Ferry,Glider,Trolley,Cable car,Moped,Tandem bicycle/Tandem|Zeppelin/Airship,Velomobile,Penny farthing,Tuk tuk,Funicular,Hydrofoil,Paraglider,Dogsled,Pogo stick,Trireme,Sampan,Catamaran'],
+ ['Name a body part.',
+  'Hand,Head,Arm,Leg,Foot,Eye,Nose|Heart,Brain,Finger,Mouth,Ear,Knee,Toe,Hair|Elbow,Shoulder,Neck,Stomach,Lung,Liver,Back,Chin,Tooth/Teeth,Tongue,Skin|Kidney,Ankle,Wrist,Hip,Thumb,Eyebrow,Belly button/Navel,Rib,Spine,Skull|Spleen,Pancreas,Appendix,Femur,Esophagus,Gallbladder,Tonsil,Larynx,Collarbone/Clavicle,Shin,Earlobe,Achilles tendon|Philtrum,Uvula,Patella/Kneecap,Coccyx/Tailbone,Hyoid,Scapula,Sternum,Thalamus,Hippocampus,Cochlea,Medulla,Duodenum,Lunula,Tragus,Glabella,Septum'],
+ ['Name a board or card game.',
+  'Monopoly,Chess,Uno,Checkers|Scrabble,Clue,Sorry,Poker,Candy Land,Go Fish|Risk,The Game of Life/Life,Battleship,Connect Four,Jenga,Solitaire,Blackjack,Trouble,Yahtzee,Apples to Apples|Catan/Settlers of Catan,Backgammon,Chutes and Ladders,Operation,Guess Who,Mancala,Pictionary,Trivial Pursuit,Old Maid,Crazy Eights,Go|Ticket to Ride,Pandemic,Stratego,Othello,Mahjong,Dominoes,Cribbage,Rummy,Bridge,Hearts,Spades,Euchre,Mouse Trap,Cranium|Carcassonne,Azul,Wingspan,Codenames,Dixit,Agricola,Twilight Imperium,Gloomhaven,Shogi,Xiangqi,Hanafuda,Pinochle,Canasta,Baccarat,Splendor,Diplomacy'],
+ ['Name a famous scientist.',
+  'Albert Einstein/Einstein,Isaac Newton/Newton|Marie Curie/Curie,Charles Darwin/Darwin,Nikola Tesla/Tesla,Galileo/Galileo Galilei,Stephen Hawking/Hawking,Thomas Edison/Edison|Bill Nye,Neil deGrasse Tyson,Copernicus/Nicolaus Copernicus,Aristotle,Archimedes,Louis Pasteur/Pasteur,Leonardo da Vinci/Da Vinci|Gregor Mendel/Mendel,Johannes Kepler/Kepler,Michael Faraday/Faraday,Carl Sagan/Sagan,Richard Feynman/Feynman,Alexander Fleming/Fleming,Benjamin Franklin,Rosalind Franklin,Niels Bohr/Bohr,Jane Goodall/Goodall|Max Planck/Planck,Dmitri Mendeleev/Mendeleev,Robert Oppenheimer/Oppenheimer,Alan Turing/Turing,Ada Lovelace/Lovelace,James Clerk Maxwell,Edwin Hubble/Hubble,Werner Heisenberg/Heisenberg,Erwin Schrodinger/Schrodinger,Euclid,Pythagoras|Lise Meitner/Meitner,Emmy Noether/Noether,Paul Dirac/Dirac,Antoine Lavoisier/Lavoisier,Robert Hooke/Hooke,Tycho Brahe,Carl Linnaeus/Linnaeus,Barbara McClintock/McClintock,Srinivasa Ramanujan/Ramanujan,Enrico Fermi/Fermi,Chien-Shiung Wu,Alfred Wegener/Wegener,Rachel Carson,Katherine Johnson,Ibn al-Haytham/Alhazen'],
+ ['Name a pizza topping.',
+  'Pepperoni,Cheese,Sausage,Mushroom|Pineapple,Olive/Black olive,Bacon,Ham,Onion,Green pepper/Bell pepper/Pepper|Chicken,Spinach,Tomato,Jalapeno,Ground beef/Beef,Extra cheese,Basil,Garlic|Anchovy,Feta,Artichoke/Artichoke heart,Salami,Meatball,Banana pepper,Red onion,BBQ chicken/Barbecue chicken|Prosciutto,Arugula,Ricotta,Sun dried tomato,Goat cheese,Caper,Egg,Broccoli,Corn,Pesto,Buffalo chicken,Hot honey|Truffle,Clam,Shrimp,Pistachio,Fig,Potato,Kimchi,Mortadella,Burrata,Calamari,Squash blossom,Gorgonzola,Brussels sprouts,Nduja,Speck,Tuna'],
+ ['Name a word that rhymes with "swim".',
+  'Him,Gym,Dim,Rim,Slim,Trim|Jim,Tim,Kim,Brim,Grim,Whim,Limb,Vim|Hymn,Prim,Skim,Shim,Sim|Interim,Pilgrim,Synonym,Antonym,Acronym|Homonym,Pseudonym,Eponym,Seraphim,Cherubim|Toponym,Patronym,Metonym,Retronym,Mononym,Nim'],
+ ['Name a breakfast food.',
+  'Pancake,Egg,Bacon,Cereal,Waffle,Toast|Oatmeal,Bagel,French toast,Sausage,Yogurt,Muffin,Donut/Doughnut|Hash browns/Hash brown,Omelet/Omelette,Granola,Grits,Croissant,Biscuits and gravy/Biscuit,Breakfast burrito,Smoothie|Eggs Benedict,Scrambled eggs,Crepe,Avocado toast,Cinnamon roll,Fruit,Frittata,Quiche,English muffin,Pop Tart|Shakshuka,Huevos rancheros,Chilaquiles,Kolache,Scone,Danish,Porridge,Corned beef hash,Breakfast sandwich,Chia pudding,Muesli|Congee,Dosa,Idli,Natto,Black pudding,Kippers,Menemen,Pain au chocolat,Dutch baby,Johnnycake,Scrapple,Lox,Tamagoyaki,Poha,Ful medames'],
+ ['Name a famous painter.',
+  'Leonardo da Vinci/Da Vinci/Leonardo,Vincent van Gogh/Van Gogh,Pablo Picasso/Picasso|Michelangelo,Claude Monet/Monet,Bob Ross,Andy Warhol/Warhol|Salvador Dali/Dali,Frida Kahlo/Kahlo,Rembrandt,Raphael,Georgia OKeeffe/OKeeffe,Jackson Pollock/Pollock|Edvard Munch/Munch,Johannes Vermeer/Vermeer,Banksy,Henri Matisse/Matisse,Keith Haring/Haring,Rene Magritte/Magritte,Gustav Klimt/Klimt,Norman Rockwell/Rockwell,Edgar Degas/Degas|Pierre-Auguste Renoir/Renoir,Paul Cezanne/Cezanne,Edward Hopper/Hopper,Jean-Michel Basquiat/Basquiat,Mark Rothko/Rothko,Caravaggio,Sandro Botticelli/Botticelli,Hokusai,Roy Lichtenstein/Lichtenstein,Paul Gauguin/Gauguin,Wassily Kandinsky/Kandinsky|Hieronymus Bosch/Bosch,Artemisia Gentileschi/Gentileschi,Pieter Bruegel/Bruegel,Diego Velazquez/Velazquez,Francisco Goya/Goya,JMW Turner/Turner,Egon Schiele/Schiele,Piet Mondrian/Mondrian,Joan Miro/Miro,Titian,Jan van Eyck/Van Eyck,Yayoi Kusama/Kusama,Hilma af Klint,Albrecht Durer/Durer,Mary Cassatt/Cassatt,Marc Chagall/Chagall'],
+ ['Name an Olympic sport.',
+  'Swimming,Gymnastics,Track and field/Track/Athletics,Basketball,Soccer|Diving,Volleyball,Boxing,Wrestling,Tennis,Figure skating,Skiing,Snowboarding,Ice hockey/Hockey|Fencing,Archery,Water polo,Cycling,Rowing,Weightlifting,Judo,Taekwondo,Golf,Surfing,Skateboarding,Beach volleyball|Curling,Bobsled/Bobsleigh,Luge,Speed skating,Equestrian,Sailing,Badminton,Table tennis,Handball,Field hockey,Rugby sevens/Rugby,Softball,Baseball,Triathlon|Skeleton,Biathlon,Canoeing/Kayaking/Canoe sprint,Shooting,Modern pentathlon,Artistic swimming/Synchronized swimming,Breaking/Breakdancing,Sport climbing/Climbing,Trampoline,BMX,Ski jumping,Short track|Nordic combined,Open water swimming/Marathon swimming,Rhythmic gymnastics,Dressage,Mountain biking,Freestyle skiing,Moguls,Halfpipe,Keirin,Steeplechase,Decathlon,Heptathlon,Kitesurfing/Kiteboarding,Race walking/Racewalking,Slalom,Lacrosse'],
+ ['Name a type of tree.',
+  'Oak,Pine,Maple,Palm,Apple|Birch,Willow,Cherry,Redwood,Spruce,Fir,Elm|Cedar,Ash,Sequoia,Aspen,Cottonwood,Magnolia,Dogwood,Walnut,Orange|Cypress,Beech,Poplar,Hickory,Sycamore,Juniper,Banyan,Eucalyptus,Olive,Hemlock,Pecan|Baobab,Larch,Chestnut,Mahogany,Teak,Yew,Ginkgo,Sassafras,Alder,Linden,Acacia,Locust,Mangrove,Joshua tree,Lemon|Hornbeam,Rowan,Catalpa,Tupelo,Sweetgum,Hawthorn,Buckeye,Ironwood,Dragon blood tree,Kapok,Jacaranda,Tamarack,Bristlecone pine,Ebony,Balsa,Osage orange'],
+ ['Name a famous swimmer.',
+  'Michael Phelps/Phelps|Katie Ledecky/Ledecky,Ryan Lochte/Lochte,Mark Spitz/Spitz|Caeleb Dressel/Dressel,Missy Franklin,Natalie Coughlin/Coughlin,Dara Torres/Torres,Summer McIntosh/McIntosh,Leon Marchand/Marchand|Ian Thorpe/Thorpe,Adam Peaty/Peaty,Lilly King,Simone Manuel,Gretchen Walsh,Regan Smith,Torri Huske/Huske,Janet Evans|Johnny Weissmuller/Weissmuller,Matt Biondi/Biondi,Dawn Fraser,Kristin Otto,Rebecca Soni/Soni,Aaron Peirsol/Peirsol,Ariarne Titmus/Titmus,Pan Zhanle,Sarah Sjostrom/Sjostrom,Kate Douglass|Duke Kahanamoku/Kahanamoku,Gertrude Ederle/Ederle,Diana Nyad/Nyad,Krisztina Egerszegi/Egerszegi,Alexander Popov,Kosuke Kitajima/Kitajima,Gary Hall Jr/Gary Hall,Jenny Thompson,Pieter van den Hoogenband,Grant Hackett/Hackett,Federica Pellegrini/Pellegrini,Katinka Hosszu/Hosszu,Florence Chadwick'],
+ ['Name an element on the periodic table.',
+  'Oxygen,Hydrogen,Carbon,Gold,Iron|Helium,Nitrogen,Silver,Copper,Sodium,Calcium,Neon|Aluminum/Aluminium,Lead,Uranium,Chlorine,Zinc,Potassium,Mercury,Platinum,Lithium|Sulfur/Sulphur,Magnesium,Titanium,Nickel,Tin,Plutonium,Silicon,Fluorine,Argon,Iodine,Phosphorus,Radon|Cobalt,Chromium,Tungsten,Arsenic,Bromine,Krypton,Xenon,Boron,Radium,Manganese,Beryllium,Cesium/Caesium,Barium|Bismuth,Gallium,Germanium,Selenium,Antimony,Tellurium,Osmium,Iridium,Palladium,Rhodium,Vanadium,Scandium,Yttrium,Lanthanum,Hafnium,Niobium,Thallium,Polonium,Francium,Einsteinium,Oganesson,Tennessine,Molybdenum,Ruthenium,Rubidium,Strontium,Zirconium,Cadmium,Indium,Neodymium,Europium,Thorium,Americium,Curium,Nobelium'],
+ ['Name a candy.',
+  'Snickers,M&Ms/M and Ms,Skittles,Kit Kat,Reeses/Reeses cups|Twix,Hersheys/Hershey bar,Starburst,Sour Patch Kids,Gummy bears,Jolly Rancher,Lollipop,Butterfinger|Milky Way,Twizzlers,Nerds,Swedish Fish,Laffy Taffy,Tootsie Roll,Airheads,Candy corn,Peeps,Warheads,Cotton candy|Three Musketeers/3 Musketeers,Almond Joy,Mounds,Baby Ruth,Whoppers,Junior Mints,Dum Dums,Life Savers,Hot Tamales,Mike and Ike,Pop Rocks,Ring Pop,Red Vines|Jawbreaker,Everlasting Gobstopper/Gobstopper,Pez,Smarties,Sweetarts,Heath,Rolo,Milk Duds,Fun Dip,Candy cane,Lemonheads,Toblerone,Charleston Chew,Payday,Werthers|Necco wafers/Necco,Bit-O-Honey,Mary Jane,Abba-Zaba,Chick-O-Stick,Zagnut,Goo Goo Cluster,Clark bar,Bazooka,Big Hunk,Atomic Fireball,Boston Baked Beans,Good and Plenty,Turkish delight,Mallo Cup,Caramello,Cow Tales'],
+ ['Name a city in the United States.',
+  'New York City/New York/NYC,Los Angeles/LA,Chicago,Miami,Las Vegas|Houston,Seattle,San Francisco,Boston,Dallas,Atlanta,Orlando,Washington DC/DC/Washington|Phoenix,Denver,Philadelphia,San Diego,Austin,Nashville,Detroit,New Orleans,Portland,Honolulu|Minneapolis,St Louis/Saint Louis,Salt Lake City,Pittsburgh,Charlotte,Baltimore,Cleveland,San Antonio,Kansas City,Indianapolis,Memphis,Sacramento,Tampa|Albuquerque,Omaha,Boise,Milwaukee,Tucson,Oklahoma City,Louisville,Anchorage,Buffalo,Cincinnati,Raleigh,Richmond,Savannah,Fargo,Bismarck|Duluth,Tallahassee,Spokane,Cheyenne,Montpelier,Juneau,Pierre,Sioux Falls,Grand Forks,Minot,Billings,Topeka,Chattanooga,Lubbock,Yakima,Flagstaff'],
+ ['Name a superhero.',
+  'Superman,Batman,Spider-Man,Iron Man,Wonder Woman|Captain America,Hulk/The Hulk,Thor,Black Panther,The Flash/Flash,Wolverine,Black Widow|Aquaman,Deadpool,Ant-Man,Green Lantern,Doctor Strange,Captain Marvel,Hawkeye,Storm|Scarlet Witch,Daredevil,Cyclops,Robin,Supergirl,Vision,Groot,Star-Lord,Silver Surfer,Shazam,Green Arrow|Cyborg,Nightwing,Batgirl,Falcon,Rogue,Gambit,Jean Grey,Ms Marvel,Moon Knight,Blue Beetle,Martian Manhunter,She-Hulk,Hawkgirl|Squirrel Girl,Booster Gold,Plastic Man,Swamp Thing,Zatanna,Raven,Beast Boy,Starfire,Nightcrawler,Iceman,Colossus,Jubilee,Namor,Elektra,Spawn,Static,Hellboy,Blade'],
+ ['Name an animal that starts with the letter S.',
+  'Snake,Shark,Squirrel,Sheep|Seal,Spider,Skunk,Sloth,Swan,Starfish,Snail|Squid,Salmon,Seahorse,Sparrow,Stingray,Scorpion,Sea lion,Stork|Salamander,Swordfish,Snow leopard,Sea otter,Sardine,Shrimp,Seagull,Slug,Stallion,Sea turtle|Sturgeon,Starling,Swallow,Serval,Springbok,Shrew,Stoat,Sea urchin,Stick insect,Sun bear,Snapping turtle|Saiga,Sifaka,Solenodon,Sugar glider,Siamang,Slow loris,Secretary bird,Shoebill,Sable,Skink,Sunfish,Sitatunga,Spoonbill,Sandpiper,Sawfish']
+];
+
+/* ---------- matching ---------- */
+const norm = s => String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/&/g, 'and')
+  .replace(/^(the|a|an)\s+/, '').replace(/[^a-z0-9]/g, '');
+const stem = s => s.replace(/(ies)$/, 'y').replace(/(es|s)$/, '');
+const lev = (a, b) => { if (Math.abs(a.length - b.length) > 2) return 9; const d = Array.from({length: a.length + 1}, (_, i) => [i]);
+  for (let j = 1; j <= b.length; j++) d[0][j] = j;
+  for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++) { d[i][j] = Math.min(d[i-1][j] + 1, d[i][j-1] + 1, d[i-1][j-1] + (a[i-1] === b[j-1] ? 0 : 1));
+    if (i > 1 && j > 1 && a[i-1] === b[j-2] && a[i-2] === b[j-1]) d[i][j] = Math.min(d[i][j], d[i-2][j-2] + 1); }
+  return d[a.length][b.length]; };
+const build = ([q, raw]) => { const seen = new Set(), answers = [];
+  raw.split('|').forEach((grp, tier) => grp.split(',').forEach(item => { const forms = item.split('/').map(x => x.trim()).filter(Boolean);
+    const keys = forms.map(norm).filter(k => k && !seen.has(k)); if (!keys.length) return; keys.forEach(k => seen.add(k));
+    answers.push({ label: forms[0], keys, stems: keys.map(stem), tier }); }));
+  return { q, answers }; };
+const match = (p, text) => { const k = norm(text); if (!k) return null; const s = stem(k);
+  let hit = p.answers.find(a => a.keys.includes(k)) || p.answers.find(a => a.stems.includes(s));
+  if (!hit && k.length >= 5) { const tol = k.length >= 9 ? 2 : 1; let best = null, bd = 9;
+    p.answers.forEach(a => a.keys.forEach(key => { if (key.length < 5) return; const d = lev(k, key); if (d < bd) { bd = d; best = a; } }));
+    if (bd <= tol) hit = best; }
+  return hit; };
+
+/* ---------- daily seed ---------- */
+const today = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`; };
+const rng = seed => () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+const hash = s => [...s].reduce((h, c) => Math.imul(h ^ c.charCodeAt(0), 16777619), 2166136261);
+const pick = r => { const idx = PROMPTS.map((_, i) => i); for (let i = idx.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [idx[i], idx[j]] = [idx[j], idx[i]]; } return idx.slice(0, ROUNDS).map(i => build(PROMPTS[i])); };
+const store = { get: k => { try { return JSON.parse(localStorage.getItem(k)); } catch(e) { return null; } }, set: (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch(e) {} } };
+
+/* ---------- UI ---------- */
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const show = id => ['home','game','done'].forEach(s => $(s).hidden = s !== id);
+const fmt = n => n.toLocaleString();
+$('tiers').innerHTML = TIERS.slice().reverse().map(t => `<div class="tier"><i class="dot" style="background:${t.color}"></i><b>${esc(t.name)}</b><span>${t.points} pts</span><span>${fmt(t.yards)} yds</span></div>`).join('');
+const dailyKey = () => 'swimillion-' + today();
+const refreshHome = () => { const r = store.get(dailyKey());
+  $('daily').textContent = r ? 'See today\u2019s swim' : 'Daily swim';
+  $('dailyNote').textContent = r ? `Today: ${fmt(r.yards)} yards, ${r.points} points. A new daily swim starts at midnight.` : 'One daily swim a day, the same prompts for everyone. Practice as much as you like.'; };
+refreshHome();
+
+let S = null, timerId = 0, deadline = 0;
+const start = mode => { S = { mode, date: today(), prompts: mode === 'daily' ? pick(rng(hash(today()))) : pick(Math.random), i: 0, results: [] }; show('game'); ask(); };
+const total = k => S.results.reduce((t, r) => t + (r.tier >= 0 ? TIERS[r.tier][k] : 0), 0);
+const hud = () => { $('num').textContent = Math.min(S.i + 1, ROUNDS); $('score').textContent = total('points');
+  const y = total('yards'); $('yards').textContent = fmt(y) + ' yds'; $('lane').style.width = Math.min(100, y / 2500 * 100) + '%'; };
+const ask = () => { const p = S.prompts[S.i]; hud(); $('ask').hidden = false; $('reveal').hidden = true; $('q').textContent = p.q;
+  $('a').value = ''; $('msg').textContent = ''; $('msg').className = 'msg'; $('a').focus();
+  deadline = performance.now() + SECONDS * 1000; cancelAnimationFrame(timerId); tick(); };
+const tick = () => { const left = Math.max(0, deadline - performance.now()); $('tbar').style.transform = `scaleX(${left / (SECONDS * 1000)})`;
+  $('timer').classList.toggle('low', left < 5000); if (left <= 0) return finish(null, 'Time! You missed the wall.'); timerId = requestAnimationFrame(tick); };
+const finish = (hit, why, typed) => { cancelAnimationFrame(timerId); const p = S.prompts[S.i];
+  S.results.push({ q: p.q, answer: hit ? hit.label : (typed || ''), tier: hit ? hit.tier : -1 });
+  hud(); $('ask').hidden = true; $('reveal').hidden = false;
+  if (hit) { const t = TIERS[hit.tier]; $('rAns').textContent = hit.label; $('rTier').textContent = t.name; $('rTier').style.color = t.color; $('rPts').textContent = `+${t.points} points \u00b7 +${fmt(t.yards)} yards`; }
+  else { $('rAns').textContent = why; $('rTier').textContent = 'No distance'; $('rTier').style.color = 'var(--faint)'; $('rPts').textContent = '+0 points'; }
+  const rare = p.answers.filter(a => a.tier === 5 && (!hit || a !== hit)).sort(() => Math.random() - .5).slice(0, 3).map(a => a.label);
+  $('rRare').textContent = rare.length ? `${TIERS[5].name} answers include ${rare.join(', ')}.` : '';
+  $('next').textContent = S.i + 1 >= ROUNDS ? 'See results' : 'Next'; $('next').focus(); };
+$('f').addEventListener('submit', e => { e.preventDefault(); const v = $('a').value.trim(); if (!v) return;
+  const hit = match(S.prompts[S.i], v);
+  if (hit) return finish(hit, '', v);
+  $('msg').textContent = `\u201c${v}\u201d isn\u2019t on our list. Try another.`; $('msg').className = 'msg bad';
+  $('a').classList.remove('shake'); void $('a').offsetWidth; $('a').classList.add('shake'); $('a').select(); });
+$('pass').addEventListener('click', () => finish(null, 'Passed.'));
+$('next').addEventListener('click', () => { S.i++; if (S.i < ROUNDS) ask(); else end(); });
+const rank = pts => pts >= 600 ? TIERS[5] : pts >= 450 ? TIERS[4] : pts >= 300 ? TIERS[3] : pts >= 180 ? TIERS[2] : pts >= 100 ? TIERS[1] : TIERS[0];
+const end = () => { const pts = total('points'), yds = total('yards'), r = rank(pts);
+  if (S.mode === 'daily' && !store.get(dailyKey())) store.set(dailyKey(), { points: pts, yards: yds, results: S.results });
+  render({ mode: S.mode, date: S.date, points: pts, yards: yds, results: S.results }); };
+const render = d => { const r = rank(d.points); show('done');
+  $('dTitle').textContent = d.mode === 'daily' ? `Daily swim \u00b7 ${d.date}` : 'Practice swim';
+  $('dRank').innerHTML = `Overall: <span style="color:${r.color}">${esc(r.name)}</span>`;
+  $('dYds').textContent = fmt(d.yards); $('dPts').textContent = d.points;
+  $('dList').innerHTML = d.results.map(x => { const t = TIERS[x.tier]; return `<div><i class="dot" style="background:${t ? t.color : 'var(--line)'}"></i><p>${esc(x.answer || '\u2014')}<small>${esc(x.q)}</small></p><span>${t ? esc(t.name) + '<br>' + t.points + ' pts' : '0 pts'}</span></div>`; }).join('');
+  $('share').onclick = () => { const sq = ['\u2b1c','\ud83d\udfe6','\ud83d\udfe9','\ud83d\udfe8','\ud83d\udfe7','\ud83d\udfea'];
+    const txt = `Swimillion ${d.mode === 'daily' ? d.date : '(practice)'}\n${d.results.map(x => x.tier >= 0 ? sq[x.tier] : '\u2b1b').join('')}\n${fmt(d.yards)} yards \u00b7 ${d.points}/700 \u00b7 ${r.name}`;
+    (navigator.clipboard ? navigator.clipboard.writeText(txt) : Promise.reject()).then(() => $('shareMsg').textContent = 'Copied. Paste it anywhere.', () => { $('shareMsg').textContent = txt; }); };
+  $('shareMsg').textContent = ''; };
+$('daily').addEventListener('click', () => { const r = store.get(dailyKey()); r ? render({ mode: 'daily', date: today(), ...r }) : start('daily'); });
+$('practice').addEventListener('click', () => start('practice'));
+$('again').addEventListener('click', () => start('practice'));
+$('homeBtn').addEventListener('click', () => { refreshHome(); show('home'); });
+</script>
+</body>
+</html>

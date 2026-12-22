@@ -111,6 +111,8 @@ svg{max-width:100%}
 .win{--r:28px;overflow:hidden}
 .tb{display:flex;align-items:center;gap:12px;height:52px;padding:0 18px;position:relative}
 .tb .t{position:absolute;left:50%;translate:-50% 0;font-size:13px;font-weight:600;opacity:.85;white-space:nowrap;max-width:50%;overflow:hidden;text-overflow:ellipsis}
+footer a.egg{opacity:.55;transition:opacity .2s}
+footer a.egg:hover{opacity:1}
 .tb .r{margin-left:auto;display:flex;gap:8px;align-items:center}
 .done{min-height:32px;padding:0 14px;border-radius:980px;border:0;background:var(--fill3);font-size:13px;font-weight:600;cursor:pointer;box-shadow:inset 0 1px 0 rgba(255,255,255,.35)}
 .done:hover{background:var(--blue);color:#fff}
@@ -680,7 +682,7 @@ const fcol = (h, items) => items.length ? `<div><h4>${h}</h4><ul>${items.join(''
 $('fCols').innerHTML = [
   fcol('Apps', APPS.map(a => `<li><a href="#app-${esc(a.id)}">${esc(a.name)}</a></li>`)),
   fcol('Platforms', PLATS.map(p => `<li><a href="#apps" data-plat="${esc(p)}">${esc(p)}</a></li>`)),
-  fcol('Explore', ['<li><a href="#featured">Featured</a></li>', F && F.features.length ? '<li><a href="#highlights">Highlights</a></li>' : '', '<li><a href="#apps">All apps</a></li>', APPS.length > 1 ? '<li><a href="#compare">Compare</a></li>' : '', '<li><a href="/farflung/">Farflung minigame</a></li>'].filter(Boolean)),
+  fcol('Explore', ['<li><a href="#featured">Featured</a></li>', F && F.features.length ? '<li><a href="#highlights">Highlights</a></li>' : '', '<li><a href="#apps">All apps</a></li>', APPS.length > 1 ? '<li><a href="#compare">Compare</a></li>' : '', '<li><a href="/farflung/">Farflung minigame</a></li>', '<li><a href="swimillion.html" class="egg" title="Dive in">Swimillion</a></li>'].filter(Boolean)),
   fcol('Connect', links.map(l => { const u = safeUrl(l.value); return `<li>${u ? `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(l.label)}</a>` : esc(l.value)}</li>`; }))
 ].join('');
 $('fCols').addEventListener('click', e => { const a = e.target.closest('[data-plat]'); if (a && $('seg').children.length) { plat = a.dataset.plat; renderSeg(); renderGrid(); } });
