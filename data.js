@@ -25,7 +25,7 @@ window.SITE = {
   profile: {
     name: 'DogFoofa',
     headline: 'DogFoofa',
-    intro: false,                // false = show only the headline at the top
+    intro: 'I am a developer based in North Dakota, I focus on a broad range of apps that cater to my needs, and release them to the public for people who need similar apps.',
     bio: '',
     links: [
       // { label: 'GitHub', value: 'https://github.com/yourname' },
