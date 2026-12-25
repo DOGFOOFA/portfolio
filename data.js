@@ -8,7 +8,7 @@
     status                     'live' | 'beta' | 'dev'
     year                       e.g. 2026
     color                      hex, e.g. '#0f7b8a'
-    glyph                      wave, coins, leaf, note, sun, peak, term, mic, chat, game, heart, bolt, glasses
+    glyph                      wave, coins, leaf, note, sun, peak, term, mic, chat, game, heart, bolt, glasses, fish
     features                   list of highlights
     stack                      list of technologies
     link                       https:// address
@@ -84,6 +84,49 @@ window.SITE = {
         ]
       },
       featured: true
+    },
+    {
+      id: 'fishpaper',
+      name: 'Fishpaper',
+      tagline: 'Video and GIF wallpapers',
+      desc: 'Plays a video or GIF as your desktop wallpaper, behind your icons. Fishpaper is native and small, runs from the menu bar or system tray, and pauses itself when you can\'t see the desktop. The Windows version is experimental.',
+      platforms: ['macOS', 'Windows'],
+      status: 'live',
+      year: 2026,
+      color: '#0d8fa0',
+      glyph: 'fish',
+      features: [
+        'Video and GIF wallpapers behind your desktop icons',
+        'Plays on every display',
+        'Pauses when the desktop is covered, the screen is locked or the display is off',
+        'Fill the screen or fit the whole video',
+        'Opens at login and lives in the menu bar or system tray',
+        'Keeps its own copy of each file, so you can move or delete the original'
+      ],
+      stack: ['Swift', 'AppKit', 'AVFoundation', 'C++', 'Win32', 'Media Foundation'],
+      link: 'https://github.com/DOGFOOFA/fishpaper/releases/latest',
+      photos: [],
+      diagram: {
+        title: 'How Fishpaper works',
+        caption: 'From your file to the desktop',
+        columns: [
+          { title: 'Input', nodes: [
+            { id: 'file', label: 'Your video or GIF', note: 'MP4, MOV, M4V, GIF (and WMV on Windows)' }
+          ] },
+          { title: 'Library', nodes: [
+            { id: 'lib', label: 'Fishpaper library', note: 'Its own copy of each file', key: true }
+          ] },
+          { title: 'Playback', nodes: [
+            { id: 'mac', label: 'macOS player', note: 'AVFoundation, looping' },
+            { id: 'win', label: 'Windows player', note: 'Media Foundation, muted' }
+          ] },
+          { title: 'Desktop', nodes: [
+            { id: 'desk', label: 'Behind your icons', note: 'One layer per display' },
+            { id: 'pause', label: 'Auto pause', note: 'Covered, locked or display off' }
+          ] }
+        ],
+        links: [['file', 'lib'], ['lib', 'mac'], ['lib', 'win'], ['mac', 'desk'], ['win', 'desk'], ['desk', 'pause']]
+      }
     }
   ]
 };
