@@ -474,12 +474,12 @@ const SYS = {
 };
 const FI = [
   [/ai|summar|claude|smart/i, SYS.spark],
-  [/display|screen|monitor/i, '<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M9 20h6M12 16v4"/>'],
   [/pause|locked|covered/i, '<rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/>'],
-  [/video|gif|wallpaper/i, '<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M10 9.5v5l4.5-2.5z"/>'],
-  [/login|menu bar|tray/i, '<path d="M3 6h18M3 6v12a1 1 0 001 1h16a1 1 0 001-1V6"/><circle cx="17.5" cy="3.5" r="0"/>'],
-  [/copy|file|original/i, '<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 00-1-1H5a1 1 0 00-1 1v10a1 1 0 001 1h3"/>'],
   [/fill|fit/i, '<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>'],
+  [/login|menu bar|tray/i, '<path d="M10 17l5-5-5-5M15 12H3"/><path d="M14 4h5a1 1 0 011 1v14a1 1 0 01-1 1h-5"/>'],
+  [/display|screen|monitor/i, '<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M9 20h6M12 16v4"/>'],
+  [/video|gif|wallpaper/i, '<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M10 9.5v5l4.5-2.5z"/>'],
+  [/copy|file|original/i, '<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 00-1-1H5a1 1 0 00-1 1v10a1 1 0 001 1h3"/>'],
   [/stock|market|nyse|nasdaq|price|finance/i, '<path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/>'],
   [/conflict|war|threat|security/i, '<path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/>'],
   [/disaster|quake|earth|weather|storm/i, '<path d="M3 12h4l2-6 4 12 2-6h6"/>'],
@@ -609,9 +609,9 @@ if (APPS.length) {
 if (F && F.features.length) {
   $('highlights').hidden = false;
   $('hlTitle').textContent = `${F.name} at a glance.`;
-  $('hlLede').innerHTML = `${F.platforms.length ? `Made for <b>${esc(F.platforms.join(', '))}</b>. ` : ''}${F.features.length} things it does well.`;
-  const spans = { 1:['s6'], 2:['s3','s3'], 3:['s4','s2','s6'], 4:['s4','s2','s3','s3'], 5:['s4','s2','s2','s4','s6'] };
-  const lay = spans[Math.min(F.features.length,5)].concat(Array(Math.max(0,F.features.length-5)).fill('s3'));
+  $('hlLede').innerHTML = `${F.platforms.length ? `Made for <b>${esc(F.platforms.length > 1 ? F.platforms.slice(0,-1).join(', ') + ' and ' + F.platforms.slice(-1) : F.platforms[0])}</b>. ` : ''}${F.features.length} things it does well.`;
+  const spans = { 1:['s6'], 2:['s3','s3'], 3:['s4','s2','s6'], 4:['s4','s2','s3','s3'], 5:['s4','s2','s2','s4','s6'], 6:['s4','s2','s2','s4','s3','s3'] };
+  const lay = spans[Math.min(F.features.length,6)].concat(Array(Math.max(0,F.features.length-6)).fill('s3'));
   const tiles = F.features.map((f,i) => {
     const vis = `<div class="ico">${svg(fIcon(f),1.8)}</div>`;
     return `<div class="glass bt ${lay[i]} rv"><h3>${esc(f)}</h3>${vis}</div>`;

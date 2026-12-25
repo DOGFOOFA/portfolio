@@ -83,10 +83,11 @@ window.SITE = {
           ['adam', 'decks'], ['decks', 'glasses']
         ]
       },
-      featured: true
+      featured: false
     },
     {
       id: 'fishpaper',
+      featured: true,
       name: 'Fishpaper',
       tagline: 'Video and GIF wallpapers',
       desc: 'Plays a video or GIF as your desktop wallpaper, behind your icons. Fishpaper is native and small, runs from the menu bar or system tray, and pauses itself when you can\'t see the desktop. The Windows version is experimental.',
