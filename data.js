@@ -8,7 +8,7 @@
     status                     'live' | 'beta' | 'dev'
     year                       e.g. 2026
     color                      hex, e.g. '#0f7b8a'
-    glyph                      wave, coins, leaf, note, sun, peak, term, mic, chat, game, heart, bolt, glasses, fish
+    glyph                      wave, coins, leaf, note, sun, peak, term, mic, chat, game, heart, bolt, glasses, fish, eye
     features                   list of highlights
     stack                      list of technologies
     link                       https:// address
@@ -127,6 +127,51 @@ window.SITE = {
           ] }
         ],
         links: [['file', 'lib'], ['lib', 'mac'], ['lib', 'win'], ['mac', 'desk'], ['win', 'desk'], ['desk', 'pause']]
+      }
+    },
+    {
+      id: 'lidwink',
+      featured: false,
+      name: 'Lidwink',
+      tagline: 'Face unlock for your MacBook',
+      desc: 'Open your MacBook, look at the camera, and it unlocks. Unlock once with Touch ID, and Lidwink can unlock with your face for the next 45 minutes. It is less secure than Touch ID or your password: a good photo or video of you, or a lookalike, could unlock your Mac in that time, so don\'t use it on a Mac that needs strong protection. It needs an Apple silicon MacBook with Touch ID and macOS 27 or later. This version is not notarized by Apple, so macOS asks you to approve it the first time.',
+      platforms: ['macOS'],
+      status: 'live',
+      year: 2026,
+      color: '#5b5bd6',
+      glyph: 'eye',
+      features: [
+        'Unlocks with your face when you open the lid or wake the screen',
+        'Touch ID starts each 45-minute window',
+        'Goes back to Touch ID after 3 scans that don\'t recognize you',
+        'Your face profile and password stay in your Keychain on your Mac',
+        'No pictures saved and no networking code',
+        'Lives in the menu bar, where you can delete your face and password'
+      ],
+      stack: ['Swift', 'SwiftUI', 'Vision', 'AVFoundation', 'OpenCV SFace'],
+      link: 'https://dogfoofa.com/downloads/Lidwink-1.0.dmg',
+      photos: [],
+      diagram: {
+        title: 'How Lidwink works',
+        caption: 'From opening the lid to an unlocked Mac',
+        columns: [
+          { title: 'Start', nodes: [
+            { id: 'touch', label: 'Touch ID', note: 'Starts a 45-minute window' },
+            { id: 'wake', label: 'Lid or screen', note: 'Opens or wakes' }
+          ] },
+          { title: 'Look', nodes: [
+            { id: 'camera', label: 'Built-in camera', note: 'No pictures are saved' }
+          ] },
+          { title: 'Match', nodes: [
+            { id: 'match', label: 'Lidwink', note: 'Compares your face on your Mac', key: true },
+            { id: 'keychain', label: 'Keychain', note: 'Face profile and login password' }
+          ] },
+          { title: 'Result', nodes: [
+            { id: 'unlock', label: 'Unlocked', note: 'Types your password on the lock screen' },
+            { id: 'fallback', label: 'Back to Touch ID', note: 'After 3 failed scans or 45 minutes' }
+          ] }
+        ],
+        links: [['touch', 'camera'], ['wake', 'camera'], ['camera', 'match'], ['keychain', 'match'], ['match', 'unlock'], ['match', 'fallback']]
       }
     }
   ]
